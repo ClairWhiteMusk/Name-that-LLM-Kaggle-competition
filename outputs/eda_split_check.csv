@@ -1,0 +1,3 @@
+,fold1,fold2,fold3,fold4,fold5,mean,std
+StratifiedKFold（隨機）,0.1204,0.1185,0.0889,0.0944,0.1001,0.1045,0.0128
+StratifiedGroupKFold（依 prompt_id）,0.2836,0.3204,0.3074,0.2944,0.2981,0.3008,0.0124
