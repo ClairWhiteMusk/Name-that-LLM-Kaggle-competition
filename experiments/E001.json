@@ -1,0 +1,64 @@
+{
+  "exp": "E001",
+  "desc": "TF-IDF 字元 1–5 + LR",
+  "base_exp": null,
+  "seed": 42,
+  "data": "train.csv（官方 2699 篇，無外部資料）",
+  "folds": "outputs/folds.csv（StratifiedGroupKFold 5 折，groups=prompt_id，random_state=42）",
+  "holdout": "outputs/holdout_prompts.json（30 prompts，只存預測、不評分）",
+  "tfidf": {
+    "analyzer": "char",
+    "ngram_range": [
+      1,
+      5
+    ],
+    "lowercase": false,
+    "sublinear_tf": true,
+    "min_df": 2
+  },
+  "model": {
+    "type": "LogisticRegression",
+    "C": 4,
+    "max_iter": 2000,
+    "class_weight": "balanced"
+  },
+  "classes": [
+    "claude-fable-5",
+    "claude-opus-4-6",
+    "claude-opus-4-8",
+    "claude-opus-5",
+    "claude-sonnet-5",
+    "gemini-3.1-pro-preview",
+    "gemini-3.6-flash",
+    "gemini-3.7-flash",
+    "gemini-3.8-flash",
+    "glm-5.3",
+    "glm-5.3-flash",
+    "gpt-5.5",
+    "gpt-5.6-luna",
+    "gpt-5.6-sol",
+    "gpt-5.6-terra",
+    "gpt-6-astra",
+    "kimi-k3",
+    "qwen3.8-max"
+  ],
+  "oof_file": "outputs/oof_E001.npy",
+  "results": {
+    "cv_ba_mean": 0.3028,
+    "cv_ba_std": 0.018,
+    "cv_ba_pooled": 0.3028,
+    "family_acc": 0.6577,
+    "sibling_acc": 0.4606,
+    "log_loss": 2.4007,
+    "min_recall": 0.0917,
+    "min_recall_model": "glm-5.3"
+  },
+  "per_fold_ba": {
+    "fold0": 0.3127,
+    "fold1": 0.2708,
+    "fold2": 0.3125,
+    "fold3": 0.3218,
+    "fold4": 0.2963
+  },
+  "holdout_ba": "未評分（鎖定）"
+}
