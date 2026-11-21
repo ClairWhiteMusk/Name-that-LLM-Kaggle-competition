@@ -1,0 +1,77 @@
+{
+  "exp": "E002",
+  "desc": "E001 + 依題目置中 α=0.25（訓練用 prompt_id，驗證／測試用分群）",
+  "base_exp": "E001",
+  "seed": 42,
+  "data": "train.csv（官方 2699 篇，無外部資料）",
+  "folds": "outputs/folds.csv（StratifiedGroupKFold 5 折，groups=prompt_id，random_state=42）",
+  "holdout": "outputs/holdout_prompts.json（30 prompts，只存預測、不評分）",
+  "tfidf": {
+    "analyzer": "char",
+    "ngram_range": [
+      1,
+      5
+    ],
+    "lowercase": false,
+    "sublinear_tf": true,
+    "min_df": 2
+  },
+  "model": {
+    "type": "LogisticRegression",
+    "C": 4,
+    "max_iter": 2000,
+    "class_weight": "balanced"
+  },
+  "centering": {
+    "alpha": 0.25,
+    "train_groups": "prompt_id",
+    "test_groups": "AgglomerativeClustering(cosine, average) on char_wb 3–5 TF-IDF",
+    "thresholds_by_fold": {
+      "fold0": 0.8,
+      "fold1": 0.8,
+      "fold2": 0.8,
+      "fold3": 0.8,
+      "fold4": 0.8
+    }
+  },
+  "eval": "每個驗證 prompt 拆成 1–8 篇的模擬測試集，重複 10 次；OOF = 10 次平均",
+  "classes": [
+    "claude-fable-5",
+    "claude-opus-4-6",
+    "claude-opus-4-8",
+    "claude-opus-5",
+    "claude-sonnet-5",
+    "gemini-3.1-pro-preview",
+    "gemini-3.6-flash",
+    "gemini-3.7-flash",
+    "gemini-3.8-flash",
+    "glm-5.3",
+    "glm-5.3-flash",
+    "gpt-5.5",
+    "gpt-5.6-luna",
+    "gpt-5.6-sol",
+    "gpt-5.6-terra",
+    "gpt-6-astra",
+    "kimi-k3",
+    "qwen3.8-max"
+  ],
+  "oof_file": "outputs/oof_E002.npy",
+  "results": {
+    "cv_ba_mean": 0.3183,
+    "cv_ba_std": 0.0204,
+    "family_acc": 0.673,
+    "sibling_acc": 0.479,
+    "log_loss": 2.4112,
+    "min_recall": 0.1,
+    "min_recall_model": "glm-5.3"
+  },
+  "per_fold_ba": {
+    "fold0": 0.3308,
+    "fold1": 0.2838,
+    "fold2": 0.325,
+    "fold3": 0.3428,
+    "fold4": 0.309
+  },
+  "vs_base": 0.0155,
+  "holdout_ba": "未評分（鎖定）"
+}
