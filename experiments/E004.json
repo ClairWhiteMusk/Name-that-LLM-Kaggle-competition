@@ -1,0 +1,91 @@
+{
+  "exp": "E004",
+  "desc": "E003 + 詞 TF-IDF（word 1–2）與字元 TF-IDF 並排",
+  "base_exp": "E003",
+  "seed": 42,
+  "data": "train.csv（官方 2699 篇，無外部資料）",
+  "folds": "outputs/folds.csv（StratifiedGroupKFold 5 折，groups=prompt_id，random_state=42）",
+  "holdout": "outputs/holdout_prompts.json（30 prompts，只存預測、不評分）",
+  "tfidf": {
+    "analyzer": "char",
+    "ngram_range": [
+      1,
+      5
+    ],
+    "lowercase": false,
+    "sublinear_tf": true,
+    "min_df": 2
+  },
+  "tfidf_word": {
+    "analyzer": "word",
+    "ngram_range": [
+      1,
+      2
+    ],
+    "lowercase": true,
+    "sublinear_tf": true,
+    "min_df": 2
+  },
+  "features": "sp.hstack([char, word])，置中與 LR 用並排後的矩陣",
+  "model": {
+    "type": "LogisticRegression",
+    "C": 4,
+    "max_iter": 2000,
+    "class_weight": "balanced"
+  },
+  "centering": {
+    "alpha": 0.5,
+    "train_groups": "prompt_id",
+    "test_groups": "AgglomerativeClustering(cosine, average) on char_wb 3–5 TF-IDF",
+    "thresholds_by_fold": {
+      "fold0": 0.8,
+      "fold1": 0.8,
+      "fold2": 0.8,
+      "fold3": 0.8,
+      "fold4": 0.8
+    }
+  },
+  "eval": "每個驗證 prompt 拆成 1–8 篇的模擬測試集，重複 10 次；OOF = 10 次平均",
+  "classes": [
+    "claude-fable-5",
+    "claude-opus-4-6",
+    "claude-opus-4-8",
+    "claude-opus-5",
+    "claude-sonnet-5",
+    "gemini-3.1-pro-preview",
+    "gemini-3.6-flash",
+    "gemini-3.7-flash",
+    "gemini-3.8-flash",
+    "glm-5.3",
+    "glm-5.3-flash",
+    "gpt-5.5",
+    "gpt-5.6-luna",
+    "gpt-5.6-sol",
+    "gpt-5.6-terra",
+    "gpt-6-astra",
+    "kimi-k3",
+    "qwen3.8-max"
+  ],
+  "oof_file": "outputs/oof_E004.npy",
+  "results": {
+    "cv_ba_mean": 0.3332,
+    "cv_ba_std": 0.0195,
+    "family_acc": 0.6897,
+    "sibling_acc": 0.4976,
+    "log_loss": 2.3817,
+    "min_recall": 0.1583,
+    "min_recall_model": "glm-5.3"
+  },
+  "word_settings_selected_on": "事先選定一組，沒有看 CV 調整",
+  "per_fold_ba": {
+    "fold0": 0.3452,
+    "fold1": 0.3093,
+    "fold2": 0.3363,
+    "fold3": 0.3613,
+    "fold4": 0.3139
+  },
+  "vs_base": 0.0025,
+  "vs_E001": 0.0304,
+  "decision": "不採用（沒有明確改善）",
+  "holdout_ba": "未評分（鎖定）"
+}
