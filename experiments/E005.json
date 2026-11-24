@@ -1,0 +1,91 @@
+{
+  "exp": "E005",
+  "desc": "E003 + Style-Embedding 句向量（768 維）與字元 TF-IDF 並排",
+  "base_exp": "E003",
+  "seed": 42,
+  "data": "train.csv（官方 2699 篇，無外部資料）",
+  "folds": "outputs/folds.csv（StratifiedGroupKFold 5 折，groups=prompt_id，random_state=42）",
+  "holdout": "outputs/holdout_prompts.json（30 prompts，只存預測、不評分）",
+  "tfidf": {
+    "analyzer": "char",
+    "ngram_range": [
+      1,
+      5
+    ],
+    "lowercase": false,
+    "sublinear_tf": true,
+    "min_df": 2
+  },
+  "embedding": {
+    "model": "AnnaWegmann/Style-Embedding",
+    "local_dir": "models/style-embedding（不進 git，提交時上傳成 Kaggle Dataset）",
+    "dim": 768,
+    "normalize": true,
+    "weight": 1.0,
+    "max_seq_length": 512,
+    "n_truncated": 0,
+    "cache": "outputs/emb_style_all.npy"
+  },
+  "features": "sp.hstack([char, W_EMB * style])，置中與 LR 用並排後的矩陣",
+  "model": {
+    "type": "LogisticRegression",
+    "C": 4,
+    "max_iter": 2000,
+    "class_weight": "balanced"
+  },
+  "centering": {
+    "alpha": 0.5,
+    "train_groups": "prompt_id",
+    "test_groups": "AgglomerativeClustering(cosine, average) on char_wb 3–5 TF-IDF",
+    "thresholds_by_fold": {
+      "fold0": 0.8,
+      "fold1": 0.8,
+      "fold2": 0.8,
+      "fold3": 0.8,
+      "fold4": 0.8
+    }
+  },
+  "eval": "每個驗證 prompt 拆成 1–8 篇的模擬測試集，重複 10 次；OOF = 10 次平均",
+  "classes": [
+    "claude-fable-5",
+    "claude-opus-4-6",
+    "claude-opus-4-8",
+    "claude-opus-5",
+    "claude-sonnet-5",
+    "gemini-3.1-pro-preview",
+    "gemini-3.6-flash",
+    "gemini-3.7-flash",
+    "gemini-3.8-flash",
+    "glm-5.3",
+    "glm-5.3-flash",
+    "gpt-5.5",
+    "gpt-5.6-luna",
+    "gpt-5.6-sol",
+    "gpt-5.6-terra",
+    "gpt-6-astra",
+    "kimi-k3",
+    "qwen3.8-max"
+  ],
+  "oof_file": "outputs/oof_E005.npy",
+  "results": {
+    "cv_ba_mean": 0.3266,
+    "cv_ba_std": 0.0211,
+    "family_acc": 0.6633,
+    "sibling_acc": 0.5189,
+    "log_loss": 2.1253,
+    "min_recall": 0.15,
+    "min_recall_model": "gpt-5.5"
+  },
+  "settings_selected_on": "10-0 事先固定（Style 置中、W_EMB = 1、α = 0.5），沒有看 CV 調整",
+  "per_fold_ba": {
+    "fold0": 0.3615,
+    "fold1": 0.3081,
+    "fold2": 0.3014,
+    "fold3": 0.331,
+    "fold4": 0.3312
+  },
+  "vs_base": -0.0041,
+  "vs_E004": -0.0066,
+  "decision": "不採用（沒有明確改善）",
+  "holdout_ba": "未評分（鎖定）"
+}
