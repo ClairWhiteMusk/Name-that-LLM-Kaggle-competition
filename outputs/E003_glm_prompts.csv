@@ -1,0 +1,121 @@
+prompt_id,fold,glm→claude,claude→glm,glm↔claude 混淆,glm 家族答對,其他家族正確率,題目大意（glm-5.3 開頭）
+p001,0,2,2,4,0,0.364,"Phi unfolds everywhere, patient and exact. In the sunflower's heart, seeds spiral outward in Fibonacci arms—th"
+p003,4,2,2,4,0,0.364,"Picture two rivals locked in a standoff, each holding a trigger, each knowing the other will match any move. A"
+p009,0,2,2,4,0,0.182,"Beneath the frozen Arctic sleeps a giant: permafrost holding perhaps 1,400 billion tons of carbon, nearly twic"
+p028,4,2,2,4,0,0.273,"In 1901, sponge divers probing a wreck off the small Greek island of Antikythera hauled up a shapeless lump of"
+p099,1,2,2,4,0,0.182,"Every swan you have ever seen is white—ten thousand confirmations, not a single exception. Yet Hume saw that t"
+p137,1,2,2,4,0,0.455,"Spewed from the sun's turbulent surface, charged particles stream across ninety-three million miles of void, a"
+p023,2,1,3,4,1,0.545,"Four billion years ago, young Jupiter rolled inward through the solar system like a cosmic bowling ball hurtli"
+p037,1,1,3,4,1,0.0,Your first pick is right only one-third of the time; the other two doors together hold the remaining two-third
+p075,0,1,3,4,1,0.273,"For centuries, cryptographers and codebreakers have waged a silent war across parchment, wire, and glowing sil"
+p046,1,0,4,4,2,0.455,"For fourteen silent centuries, Egypt's hieroglyphs guarded their secrets—a dead script whispering to no one—un"
+p005,2,2,1,3,0,0.636,"A haiku holds stillness the way a pond holds the moon: briefly, perfectly, without grasping. In seventeen syll"
+p013,1,2,1,3,0,0.273,Convergent evolution shows how identical selective pressures sculpt similar solutions from unrelated materials
+p014,1,2,1,3,0,0.364,"At 10⁻³⁵ meters, spacetime surrenders its dignity. Geometry boils here: a frantic foam of wormholes flickering"
+p027,3,2,1,3,0,0.455,"Scattered like jigsaw pieces flung from a shattered table, the continents sail the mantle's slow molten sea, r"
+p045,4,2,1,3,0,0.455,"For nearly three millennia, imperial China guarded the mystery of silk with lethal devotion: revealing the sec"
+p078,4,2,1,3,0,0.364,Parfit's teletransporter strips survival down to its unnerving core: the scanner on Earth reads every atom of 
+p085,4,2,1,3,0,0.455,"Imagine a restless surfer wandering the web's infinite graph, clicking random links until boredom strikes, the"
+p104,1,2,1,3,0,0.364,"The inverted spectrum problem exposes a chilling gap in human connection: your blue might be my red, and neith"
+p115,0,2,1,3,0,0.364,Imagine examining reality with a physicist's rigor and a detective's suspicion. A conscious entity might notic
+p015,2,1,2,3,0,0.273,"The realization arrives not as a thought but as a taste—like copper blooming on the back of the tongue, sharp "
+p033,4,1,2,3,1,0.091,"Imagine you just cleaned your bedroom—clothes folded, books stacked, everything exactly where it belongs. That"
+p049,1,1,2,3,1,0.364,"Far from the sun, on moons wrapped in miles of ice, the fire of volcanism is inverted into something gentler a"
+p050,2,1,2,3,1,0.455,"After the surgeons take the arm, the brain refuses to sign the paperwork of loss. In the somatosensory cortex,"
+p069,2,1,2,3,1,0.636,"When the Library of Alexandria burned, humanity did not merely lose scrolls; it lost entire continents of thou"
+p098,4,1,2,3,1,0.182,"The hedonic treadmill reveals a cruel asymmetry in the mind: evolution designed us not to feel good, but to ke"
+p103,3,1,2,3,0,0.636,"Beneath the ocean's surface, an immense conveyor belt of water creeps in silence, driven by differences in tem"
+p112,4,1,2,3,1,0.273,"Physarum polycephalum, a single-celled blob lacking neurons, stretches protoplasmic veins through a maze, then"
+p148,4,1,2,3,0,0.182,"In 1970, mathematician John Conway devised a cellular automaton governed by just four rules applied to a grid "
+p022,3,0,3,3,1,0.636,"Within every cell, famine inscribes its memory. When ancestors starved, methyl groups clustered along DNA like"
+p011,3,2,0,2,0,0.273,"Picture a cube and imagine choosing a single point inside it at random. In three dimensions, that point is lon"
+p030,2,2,0,2,0,0.455,"Two-thirds of its mind lives outside its skull, threaded through eight restless arms that taste, decide, and r"
+p082,4,2,0,2,0,0.545,"From this vantage, every tyrant and every saint, every warrior and every child, spent their days on that pale "
+p110,0,2,0,2,0,0.727,"Before the compass ever whispered north, there were navigators who read the sky as scripture, who carried with"
+p119,4,2,0,2,0,0.545,"Deep within Antarctic ice, tiny bubbles hold whispers of Earth's ancient breath—air sealed millennia ago, lace"
+p120,0,2,0,2,0,0.455,"At last, the furnaces gutter out. The final red dwarfs, having nursed their embers for trillions of years, exh"
+p123,0,2,0,2,0,0.273,"Every sound we hear is a tangled braid of vibrations, yet hidden within the mess lies order. The Fourier trans"
+p125,0,2,0,2,0,0.273,Stand before a cliff face of sedimentary rock and you are reading a page torn from a library four and a half b
+p127,4,2,0,2,0,0.091,"In 1936, Alan Turing asked a deceptively simple question: given any program and its input, can we determine wh"
+p132,1,2,0,2,0,0.182,"Joseph Schumpeter saw capitalism not as a static machine but as a perpetual storm, what he famously called cre"
+p134,0,2,0,2,0,0.545,"At the dark heart of a quasar crouches a supermassive black hole, a gravitational tyrant millions to billions "
+p142,3,2,0,2,0,0.545,"For hundreds of thousands of years, the campfire transformed the night from idle darkness into humanity's firs"
+p006,3,1,1,2,1,0.364,"Consider how little of your knowledge you have personally verified. You believe in Antarctica's existence, the"
+p016,1,1,1,2,0,0.273,"Dark matter, unseen and undetected by any telescope, forms an invisible cosmic scaffolding throughout the univ"
+p021,2,1,1,2,1,0.182,"Imagine you have a red ball and a green ball, and your friend is colorblind, so they genuinely cannot tell the"
+p029,1,1,1,2,0,0.364,"Orphaned by gravitational treachery, these worlds drift through starless darkness, their frozen surfaces lit o"
+p044,0,1,1,2,1,0.364,"Hundreds of miles beneath your feet, where pressure tops two hundred thousand atmospheres, a humble blue cryst"
+p048,2,1,1,2,1,0.273,"Nostalgia is a gentle liar, patiently sanding down the splinters of what we lived through until only smooth, g"
+p053,2,1,1,2,1,0.455,"Miles beneath our feet, in pitch-black basalt fissures, chemolithotrophic microbes wrest hydrogen from stone a"
+p064,4,1,1,2,0,0.455,"The clock on your forearm still ticks, patient and ordinary, but out here it has become a liar. You feel nothi"
+p071,4,1,1,2,1,0.455,Consider your dearest friend—the one whose laughter you could swear you have felt ripple through your own ches
+p079,0,1,1,2,1,0.273,"Swarming through our bloodstream by the billion, molecular nanobots patrol each cell like tireless surgeons, d"
+p088,3,1,1,2,1,0.364,"Every act of remembering rewrites what it retrieves, so by thirty your childhood persists only as copies of co"
+p090,3,1,1,2,1,0.182,"Stand on this iron crust, where a sugar-cube of matter outweighs all of humanity twice over, its atoms squeeze"
+p105,4,1,1,2,1,0.273,"Beneath crushing darkness, life learned to weave light—jellyfish pulsing sapphire, anglerfish dangling false m"
+p109,3,1,1,2,0,0.091,Deck Nineteen has never known a sun. Its children chase each other through hydroponic orchards where apples gr
+p111,3,1,1,2,0,0.364,"Gödel's 1936 speedup theorem reveals a strange economy of proof: for any computable function, there exist theo"
+p118,4,1,1,2,1,0.182,Searle's Chinese Room argument attacks the claim that running the right program suffices for understanding. Im
+p122,0,1,1,2,1,0.273,"In the body's quiet village, cells that have divided too many times seal their doors forever, refusing replica"
+p135,0,1,1,2,0,0.636,"Stand in the nave of Chartres, and Goethe's phrase—""architecture is frozen music""—becomes instantly legible. T"
+p143,3,1,1,2,0,0.364,"Reed-Solomon codes treat each message as a polynomial over a finite field, adding redundant points whose algeb"
+p144,4,1,1,2,1,0.455,"Imagine two coins minted from the same magical metal, then carried to opposite ends of the Earth. Quantum enta"
+p149,1,1,1,2,1,0.455,There is a specific moment when a face becomes a lie. The uncanny valley is not a place but a threshold—the in
+p024,2,0,2,2,2,0.0,"Before Gutenberg, scribes guarded knowledge as a rare privilege, their slow manuscripts serving only church, c"
+p072,3,0,2,2,2,0.182,"If every particle follows inevitably from the cosmos's prior state, your ""choice"" to read this paragraph was s"
+p077,1,0,2,2,2,0.364,"Descartes invited the demon in politely, as one admits a guest whose visit will ruin the house but clarify the"
+p083,3,0,2,2,1,0.636,"No single dish could hold such darkness, so humanity lent the planet itself to the task. Across hemispheres, f"
+p086,4,0,2,2,2,0.545,"When wolves returned to Yellowstone, elk quit lingering along vulnerable streambanks, so willows and aspens re"
+p117,1,0,2,2,1,0.545,"A collision shatters a dead satellite, and the sky begins to breed murder. Fragments scream along at seventeen"
+p129,4,0,2,2,1,0.636,"Two billion years ago, in a world of primitive single cells, hunger struck with terrible consequence. One anci"
+p000,2,1,0,1,1,0.545,"Billions of miles behind it, Earth has shrunk to a pale thought. Now the Golden Record drifts into a silence s"
+p002,0,1,0,1,0,0.364,"Imagine a future where DNA is written, compiled, and debugged like code, where biologists become engineers of "
+p004,3,1,0,1,1,0.273,Gödel showed that any consistent system rich enough to describe arithmetic contains true statements it cannot 
+p008,1,1,0,1,1,0.364,"Imagine the universe as a ladder of gods-in-the-making, each rung measured not by conquest but by energy comma"
+p020,0,1,0,1,1,0.182,"In less time than it takes light to cross an atomic nucleus, the newborn universe seized itself and detonated "
+p031,0,1,0,1,1,0.273,"Agriculture traded nomadic freedom for granaries: population exploded, cities rose, writing emerged—yet so did"
+p038,1,1,0,1,1,0.273,"Lightning splits the blackness above the summit, and the storm's roar devours every thought. This is the subli"
+p041,4,1,0,1,1,0.273,"When the airlock blows open and the last whisper of warmth tears away into the black, the tardigrade does not "
+p042,2,1,0,1,0,0.455,Network effects work because connections multiply faster than members: add one person to a network of two and 
+p043,1,1,0,1,0,0.364,"Terraforming Mars demands planetary-scale engineering: without a magnetic field, solar wind strips away any ad"
+p051,0,1,0,1,0,0.273,Imagine designing society's rules before knowing your own place in it—whether you'll be born into wealth or po
+p055,3,1,0,1,1,0.455,"At the edge of a black hole, quantum uncertainty conjures pairs of particles from empty space. When one falls "
+p056,1,1,0,1,0,0.455,"She notices the absence first—no heartbeat, no hunger, no weight of a body pulling her toward the floor. Thoug"
+p061,3,1,0,1,1,0.455,"When overheated seas stress the reefs, desperate corals expel the symbiotic algae that nourished them for mill"
+p062,2,1,0,1,0,0.273,"Dusk settles over the caravanserai, and the courtyard fills with the aromas of cardamom, scorched mutton, and "
+p065,0,1,0,1,0,0.273,"We confidently claim to understand zippers, toilets, and bicycles—until someone asks us to explain them. Then "
+p074,3,1,0,1,1,0.545,Imaginary numbers make reality intelligible: they are the algebra of rotation and rhythm. Multiplication by i 
+p076,1,1,0,1,1,0.273,"Woke to light crawling across the ceiling again, that same stripe of gold, or is it yellow, toast, burnt toast"
+p084,4,1,0,1,0,0.091,"Claude Shannon's entropy quantifies information by asking, in effect, how surprised we should be. In his 1948 "
+p092,4,1,0,1,1,0.364,When a violinist draws her bow across a Stradivarius and a hornist sounds the same four hundred and forty vibr
+p095,4,1,0,1,1,0.455,"Money began as flesh and bone—cattle counted on hillsides, silver weighed in palms—its value inseparable from "
+p100,0,1,0,1,0,0.364,"Beneath every forest floor, an ancient internet pulses through the dark. Threads of mycelium—finer than silk, "
+p114,2,1,0,1,1,0.364,"Two miles beneath the Atlantic's sunless expanse, a black smoker towers from the seafloor like a cathedral of "
+p139,0,1,0,1,0,0.182,"Under stress, the brain abandons consistency and pursues comfort. Cortisol narrows attention, and the prefront"
+p141,2,1,0,1,1,0.273,"Behold the Grand Infinity, where every room is eternally occupied and yet no guest is ever turned away. When a"
+p146,3,1,0,1,1,0.545,"Beneath the forest floor, an ancient commerce unfolds in darkness. Threaded through the soil like spun silk, m"
+p007,1,0,1,1,2,0.273,"On September 1, 1859, astronomer Richard Carrington watched a white-hot flare erupt on the Sun—and within hour"
+p018,2,0,1,1,2,0.364,"As you cross a room, a sheet of neurons in your entorhinal cortex quietly performs a geometric miracle: each g"
+p032,2,0,1,1,2,0.364,"The Inca kept no written records, yet their empire hummed with meticulous accounting: khipu, cascading arrays "
+p034,3,0,1,1,0,0.273,"The unreliable narrator is a lover who lies beautifully, and we forgive them again and again because the lie i"
+p035,2,0,1,1,0,0.091,"Upstage, the chandelier's frayed cable threads our sight like a fuse already lit, and we see what Colonel Verr"
+p040,2,0,1,1,1,0.545,"In the pause between two notes, the empty tatami room at dusk, the stillness between brushstrokes—there dwells"
+p057,3,0,1,1,2,0.455,Metaphor is not ornament but architecture: the load-bearing frame on which every abstraction rests. Before we 
+p058,3,0,1,1,1,0.545,"Beneath the velvet silence of the void, phantom particles shimmer briefly into being, borrowed from uncertaint"
+p067,0,0,1,1,2,0.273,"Deep within the cell, a monstrous molecular machine clamps onto an mRNA tape and begins to ratchet forward, co"
+p091,4,0,1,1,1,0.182,"High above the Pacific, an invisible river gathers itself—vast and slow, longer than a continent, carrying mor"
+p093,2,0,1,1,1,0.273,"On a barren ridge in southern Turkey, hunter-gatherers raised rings of limestone pillars eleven thousand years"
+p130,3,0,1,1,2,0.364,"A billion years before a machine on Earth dared to listen, two black wheels of darkness began their ancient wa"
+p136,2,0,1,1,1,0.364,"Along the boundary of the Mandelbrot set, mathematics forgets how to end. Here the simple iteration z becomes "
+p147,2,0,1,1,1,0.364,Imagine falling through a cathedral of meaning where every direction exists at once. Concepts bloom as constel
+p019,3,0,0,0,1,0.455,Déjà vu likely arises from a brief timing error in the brain's memory circuitry. When the hippocampus processe
+p036,3,0,0,0,2,0.182,Imagine slicing a solid ball into five pieces—fragments so wild they possess no measurable volume—and rearrang
+p039,0,0,0,0,1,0.364,Modern security rests on a quiet assumption: certain mathematical problems are easy to create but impossibly h
+p047,0,0,0,0,1,0.273,"An infant lurches across the carpet like a drunken sailor, each staggered step a tiny experiment: grip the cof"
+p060,1,0,0,0,2,0.273,Every translator of poetry stands at a fork where fidelity splits into rival loyalties: to the letter and to t
+p073,2,0,0,0,0,0.273,Data science communities matter because they transform isolated practitioners into connected learners. Within 
+p087,2,0,0,0,1,0.364,"Every day, millions of strangers across continents donate their time, talent, and patience to build software t"
+p102,1,0,0,0,0,0.091,Each herder grazing the village commons faces the same calculus: adding one more cow brings him its full benef
+p107,1,0,0,0,2,0.455,"Across the void, the cosmic microwave background whispers to us—a baby picture of the newborn universe, snappe"
+p131,0,0,0,0,1,0.545,To encircle a star is to close one's hand around the engine of creation itself. A civilization that raises a D
+p138,1,0,0,0,1,0.364,"Deep within a chilled superconductor, something remarkable happens to electrons—the very particles that normal"
