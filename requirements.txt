@@ -1,0 +1,14 @@
+# Python 3.14（和 Mac 的 .venv 相同）
+# 只列直接用到的套件；版本取自 Mac .venv（2026-11-24）
+numpy==2.5.5
+pandas==3.1.1
+scipy==1.18.1
+scikit-learn==1.9.1
+matplotlib==3.11.2
+pyarrow==26.0.1     # 讀寫 submission.parquet
+jupyterlab==4.6.6
+ipykernel==7.4.0
+# 09 句向量測試用（版本取自 Mac 實際安裝，2026-11-24）
+sentence-transformers==6.3.0
+torch==2.15.0
+transformers==5.24.0
