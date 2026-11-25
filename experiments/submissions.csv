@@ -1,2 +1,3 @@
 date,exp,notebook_version,cv_ba,public_lb,note
 2026-11-22,E003,3 of 3,0.3307,0.336,第一次提交，確認流程
+2026-11-25,E003+E005,notebook4a46ad6ff8,0.3500,0.333,E003 與 E005 機率平均 W=0.5（11 事後挑出），LB 比 E003 低 0.003
