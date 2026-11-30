@@ -1,0 +1,96 @@
+{
+  "exp": "E010",
+  "desc": "E003 的 LR 換成 LinearSVC ＋ sigmoid 機率校正，其他不變",
+  "base_exp": "E003",
+  "seed": 42,
+  "data": "train.csv（官方 2699 篇，無外部資料）",
+  "folds": "outputs/folds.csv（StratifiedGroupKFold 5 折，groups=prompt_id，random_state=42）",
+  "holdout": "outputs/holdout_prompts.json（30 prompts，只存預測、不評分）",
+  "tfidf": {
+    "analyzer": "char",
+    "ngram_range": [
+      1,
+      5
+    ],
+    "lowercase": false,
+    "sublinear_tf": true,
+    "min_df": 2
+  },
+  "model": {
+    "type": "CalibratedClassifierCV(LinearSVC)",
+    "svc": {
+      "C": 1.0,
+      "class_weight": "balanced",
+      "max_iter": 5000
+    },
+    "calibration": {
+      "method": "sigmoid",
+      "ensemble": true
+    },
+    "calib_cv": "GroupKFold(3)，groups=prompt_id（只在訓練部分內切）"
+  },
+  "centering": {
+    "alpha": 0.5,
+    "train_groups": "prompt_id",
+    "test_groups": "AgglomerativeClustering(cosine, average) on char_wb 3–5 TF-IDF",
+    "thresholds_by_fold": {
+      "fold0": 0.8,
+      "fold1": 0.8,
+      "fold2": 0.8,
+      "fold3": 0.8,
+      "fold4": 0.8
+    }
+  },
+  "eval": "每個驗證 prompt 拆成 1–8 篇的模擬測試集，重複 10 次；OOF = 10 次平均；與重訓的 E003 共用同一組拆分",
+  "classes": [
+    "claude-fable-5",
+    "claude-opus-4-6",
+    "claude-opus-4-8",
+    "claude-opus-5",
+    "claude-sonnet-5",
+    "gemini-3.1-pro-preview",
+    "gemini-3.6-flash",
+    "gemini-3.7-flash",
+    "gemini-3.8-flash",
+    "glm-5.3",
+    "glm-5.3-flash",
+    "gpt-5.5",
+    "gpt-5.6-luna",
+    "gpt-5.6-sol",
+    "gpt-5.6-terra",
+    "gpt-6-astra",
+    "kimi-k3",
+    "qwen3.8-max"
+  ],
+  "oof_file": "outputs/oof_E010.npy",
+  "results": {
+    "cv_ba_mean": 0.3273,
+    "cv_ba_std": 0.0247,
+    "family_acc": 0.6716,
+    "sibling_acc": 0.4993,
+    "log_loss": 2.0782,
+    "min_recall": 0.0917,
+    "min_recall_model": "glm-5.3"
+  },
+  "settings_selected_on": "14-0 事先固定（C=1.0、sigmoid、GroupKFold 3），沒有看 CV 調整",
+  "diagnostics_only": {
+    "SVC 不校正 C=1.0": 0.3148,
+    "SVC 不校正 C=0.1": 0.3131,
+    "SVC 不校正 C=0.3": 0.3192
+  },
+  "calibration_gap": {
+    "E003": 0.2269,
+    "E010": 0.1006
+  },
+  "per_fold_ba": {
+    "fold0": 0.3512,
+    "fold1": 0.3028,
+    "fold2": 0.3414,
+    "fold3": 0.3488,
+    "fold4": 0.2924
+  },
+  "paired_wins": "21/50",
+  "vs_base": -0.0034,
+  "decision": "沒有明確改善 → 不採用",
+  "holdout_ba": "未評分（鎖定）"
+}
