@@ -1,0 +1,135 @@
+{
+  "exp": "E011",
+  "desc": "E003 與純句向量 LR 各自溫度縮放後再機率融合，W = 0.5（E006 加上校正）",
+  "base_exp": "E003",
+  "seed": 42,
+  "data": "train.csv（官方 2699 篇，無外部資料）",
+  "folds": "outputs/folds.csv（StratifiedGroupKFold 5 折，groups=prompt_id，random_state=42）",
+  "holdout": "outputs/holdout_prompts.json（30 prompts，只存預測、不評分）",
+  "components": {
+    "A": "E003：char TF-IDF 1–5 + LR，再除以溫度 T_char",
+    "S": "style only：emb_style_all.npy + LR（同 E006），再除以溫度 T_style"
+  },
+  "tfidf": {
+    "analyzer": "char",
+    "ngram_range": [
+      1,
+      5
+    ],
+    "lowercase": false,
+    "sublinear_tf": true,
+    "min_df": 2
+  },
+  "model": {
+    "type": "LogisticRegression",
+    "C": 4,
+    "max_iter": 2000,
+    "class_weight": "balanced"
+  },
+  "calibration": {
+    "method": "temperature scaling：p = softmax(z / T)",
+    "fit_on": "訓練部分內 GroupKFold(3)（groups=prompt_id）的內部驗證；照測試方式拆 1–8 篇、分群、置中；最小化 log loss",
+    "log_T_bounds": [
+      -3,
+      3
+    ],
+    "T_by_fold": {
+      "char": {
+        "fold0": 0.2027,
+        "fold1": 0.1965,
+        "fold2": 0.2004,
+        "fold3": 0.2025,
+        "fold4": 0.2047
+      },
+      "style": {
+        "fold0": 0.6936,
+        "fold1": 0.6398,
+        "fold2": 0.6668,
+        "fold3": 0.6703,
+        "fold4": 0.6699
+      }
+    }
+  },
+  "fusion": {
+    "method": "p = W·p_A(T) + (1−W)·p_S(T)（算術平均）",
+    "W": 0.5,
+    "W_sensitivity_only": [
+      0.3,
+      0.7
+    ]
+  },
+  "centering": {
+    "alpha": 0.5,
+    "train_groups": "prompt_id",
+    "test_groups": "AgglomerativeClustering(cosine, average) on char_wb 3–5 TF-IDF",
+    "thresholds_by_fold": {
+      "fold0": 0.8,
+      "fold1": 0.8,
+      "fold2": 0.8,
+      "fold3": 0.8,
+      "fold4": 0.8
+    }
+  },
+  "eval": "每個驗證 prompt 拆成 1–8 篇的模擬測試集，重複 10 次；所有模型共用同一組拆分；融合在每次拆分內做",
+  "classes": [
+    "claude-fable-5",
+    "claude-opus-4-6",
+    "claude-opus-4-8",
+    "claude-opus-5",
+    "claude-sonnet-5",
+    "gemini-3.1-pro-preview",
+    "gemini-3.6-flash",
+    "gemini-3.7-flash",
+    "gemini-3.8-flash",
+    "glm-5.3",
+    "glm-5.3-flash",
+    "gpt-5.5",
+    "gpt-5.6-luna",
+    "gpt-5.6-sol",
+    "gpt-5.6-terra",
+    "gpt-6-astra",
+    "kimi-k3",
+    "qwen3.8-max"
+  ],
+  "oof_file": "outputs/oof_E011.npy",
+  "results": {
+    "cv_ba_mean": 0.3461,
+    "cv_ba_std": 0.0193,
+    "family_acc": 0.7063,
+    "sibling_acc": 0.5003,
+    "log_loss": 1.9202,
+    "min_recall": 0.1333,
+    "min_recall_model": "glm-5.3"
+  },
+  "results_E006_recomputed": {
+    "cv_ba_mean": 0.3094,
+    "cv_ba_std": 0.02,
+    "family_acc": 0.6716,
+    "sibling_acc": 0.4828,
+    "log_loss": 2.3238,
+    "min_recall": 0.1083,
+    "min_recall_model": "glm-5.3"
+  },
+  "results_E010_plus_styleT": {
+    "cv_ba_mean": 0.3458,
+    "cv_ba_std": 0.0223,
+    "family_acc": 0.6971,
+    "sibling_acc": 0.509,
+    "log_loss": 2.0639,
+    "min_recall": 0.125,
+    "min_recall_model": "glm-5.3"
+  },
+  "settings_selected_on": "15-0 事先固定（溫度縮放、W = 0.5、算術平均）；W = 0.3／0.7 與 E010 對照只看不選",
+  "per_fold_ba": {
+    "fold0": 0.3622,
+    "fold1": 0.3255,
+    "fold2": 0.3403,
+    "fold3": 0.3745,
+    "fold4": 0.328
+  },
+  "paired_wins": "45/50",
+  "vs_base": 0.0154,
+  "vs_E006": 0.0367,
+  "decision": "有改善 → 採用",
+  "holdout_ba": "未評分（鎖定）"
+}
