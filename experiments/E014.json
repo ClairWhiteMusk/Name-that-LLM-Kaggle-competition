@@ -1,0 +1,169 @@
+{
+  "exp": "E014",
+  "desc": "微調 DeBERTa-v3-base（Kaggle GPU），溫度校正後和 E011 機率平均：字元、句向量、DeBERTa 各 1/3",
+  "base_exp": "E011",
+  "seed": 42,
+  "data": "train.csv（官方 2699 篇，無外部資料）",
+  "folds": "outputs/folds.csv（StratifiedGroupKFold 5 折，groups=prompt_id，random_state=42）",
+  "holdout": "outputs/holdout_prompts.json（30 prompts，只存預測、不評分）",
+  "deberta": {
+    "notebook": "notebooks/19_deberta_kaggle.ipynb",
+    "cfg": {
+      "model_name": "/kaggle/input/datasets/verracodeguacas/huggingfacedebertav3variants/deberta-v3-base",
+      "max_len": 512,
+      "epochs": 4,
+      "lr": 2e-05,
+      "warmup_ratio": 0.1,
+      "batch_size": 16,
+      "eval_batch_size": 64,
+      "weight_decay": 0.01,
+      "max_grad_norm": 1.0,
+      "fp16": true,
+      "seed": 42
+    },
+    "gpu": "Tesla T4",
+    "minutes": 17.8,
+    "versions": {
+      "python": "3.13.16",
+      "torch": "2.11.0+cu130",
+      "transformers": "5.20.2"
+    },
+    "smoke": false,
+    "early_stopping": "無，用最後一個 epoch",
+    "per_fold_ba_raw": {
+      "fold0": 0.2039,
+      "fold1": 0.2384,
+      "fold2": 0.2431,
+      "fold3": 0.2153,
+      "fold4": 0.2477
+    },
+    "files": [
+      "outputs/deberta/deberta_oof_logits.npy",
+      "outputs/deberta/deberta_holdout_logits.npy",
+      "outputs/deberta/deberta_train_log.csv",
+      "outputs/deberta/deberta_meta.json"
+    ],
+    "kaggle_version": "19_deberta_kaggle Version 4"
+  },
+  "calibration": {
+    "E011": "同 E011（訓練部分內 GroupKFold(3)）",
+    "DeBERTa": "交叉擬合：第 k 折的 T 用其他 4 折的 OOF logits 找（最小化 log loss，log T ∈ [−3, 3]）",
+    "T_deb_by_fold": {
+      "fold0": 0.6275,
+      "fold1": 0.6036,
+      "fold2": 0.6152,
+      "fold3": 0.6142,
+      "fold4": 0.6574
+    },
+    "T_deb_all": 0.6237
+  },
+  "fusion": {
+    "method": "p = (2/3)·p_E011 + (1/3)·p_DeBERTa(T)；p_E011 = 0.5·p_char(T) + 0.5·p_style(T)",
+    "W_DEB": 0.3333,
+    "W_DEB_sensitivity_only": [
+      0.2,
+      0.5,
+      1.0
+    ]
+  },
+  "eval": "每個驗證 prompt 拆成 1–8 篇的模擬測試集，重複 10 次；所有模型共用同一組拆分；融合在每次拆分內做",
+  "classes": [
+    "claude-fable-5",
+    "claude-opus-4-6",
+    "claude-opus-4-8",
+    "claude-opus-5",
+    "claude-sonnet-5",
+    "gemini-3.1-pro-preview",
+    "gemini-3.6-flash",
+    "gemini-3.7-flash",
+    "gemini-3.8-flash",
+    "glm-5.3",
+    "glm-5.3-flash",
+    "gpt-5.5",
+    "gpt-5.6-luna",
+    "gpt-5.6-sol",
+    "gpt-5.6-terra",
+    "gpt-6-astra",
+    "kimi-k3",
+    "qwen3.8-max"
+  ],
+  "oof_file": "outputs/oof_E014.npy",
+  "results": {
+    "cv_ba_mean": 0.3608,
+    "cv_ba_std": 0.017,
+    "family_acc": 0.7175,
+    "sibling_acc": 0.5055,
+    "log_loss": 1.8969,
+    "min_recall": 0.1167,
+    "min_recall_model": "glm-5.3"
+  },
+  "results_deberta_only": {
+    "cv_ba_mean": 0.2297,
+    "cv_ba_std": 0.017,
+    "family_acc": 0.6281,
+    "sibling_acc": 0.3658,
+    "log_loss": 2.0882,
+    "min_recall": 0.0667,
+    "min_recall_model": "glm-5.3"
+  },
+  "results_E011_recomputed": {
+    "cv_ba_mean": 0.3461,
+    "cv_ba_std": 0.0193,
+    "family_acc": 0.7063,
+    "sibling_acc": 0.5003,
+    "log_loss": 1.9202,
+    "min_recall": 0.1333,
+    "min_recall_model": "glm-5.3"
+  },
+  "sensitivity": {
+    "W_DEB=0.2": 0.0115,
+    "W_DEB=0.5": 0.0072,
+    "W_DEB=1.0": -0.1164
+  },
+  "diagnostics": {
+    "agreement": {
+      "兩個都對": 237,
+      "只有 E011 對": 526,
+      "只有 DeBERTa 對": 259,
+      "兩個都錯": 1137
+    },
+    "sibling": {
+      "E011": {
+        "claude": 188,
+        "gemini": 234,
+        "glm": 42,
+        "gpt": 298,
+        "kimi": 0,
+        "qwen": 0
+      },
+      "DeBERTa": {
+        "claude": 321,
+        "gemini": 310,
+        "glm": 14,
+        "gpt": 215,
+        "kimi": 0,
+        "qwen": 0
+      },
+      "E014": {
+        "claude": 203,
+        "gemini": 242,
+        "glm": 36,
+        "gpt": 285,
+        "kimi": 0,
+        "qwen": 0
+      }
+    }
+  },
+  "settings_selected_on": "20-0 事先固定（W_DEB = 1/3、交叉擬合溫度、4 epoch 無早停）；權重 0.2／0.5／1.0 只看不選",
+  "per_fold_ba": {
+    "fold0": 0.3647,
+    "fold1": 0.3368,
+    "fold2": 0.3604,
+    "fold3": 0.3889,
+    "fold4": 0.353
+  },
+  "paired_wins": "44/50",
+  "vs_base": 0.0147,
+  "decision": "有改善 → 採用",
+  "holdout_ba": "未評分（鎖定）；檢查 19 輸出時曾誤算 DeBERTa 單獨的 holdout BA，未記錄、未用於任何決定"
+}
