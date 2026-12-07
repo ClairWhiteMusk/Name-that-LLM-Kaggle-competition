@@ -1,0 +1,54 @@
+{
+  "exp": "E015",
+  "notebook": "22_deberta_longer_kaggle",
+  "smoke": false,
+  "cfg": {
+    "model_name": "/kaggle/input/datasets/verracodeguacas/huggingfacedebertav3variants/deberta-v3-base",
+    "max_len": 512,
+    "epochs": 10,
+    "lr": 3e-05,
+    "warmup_ratio": 0.1,
+    "batch_size": 16,
+    "eval_batch_size": 64,
+    "weight_decay": 0.01,
+    "max_grad_norm": 1.0,
+    "fp16": true,
+    "seed": 42
+  },
+  "classes": [
+    "claude-fable-5",
+    "claude-opus-4-6",
+    "claude-opus-4-8",
+    "claude-opus-5",
+    "claude-sonnet-5",
+    "gemini-3.1-pro-preview",
+    "gemini-3.6-flash",
+    "gemini-3.7-flash",
+    "gemini-3.8-flash",
+    "glm-5.3",
+    "glm-5.3-flash",
+    "gpt-5.5",
+    "gpt-5.6-luna",
+    "gpt-5.6-sol",
+    "gpt-5.6-terra",
+    "gpt-6-astra",
+    "kimi-k3",
+    "qwen3.8-max"
+  ],
+  "ids_sha1": "c7a42bd5997f7520573d4bcb7af0befe8e267047",
+  "holdout_ids_sha1": "bf0411a28b41ff284024d74909e8579ac98739f1",
+  "per_fold_ba_raw": {
+    "fold0": 0.2575,
+    "fold1": 0.2685,
+    "fold2": 0.2685,
+    "fold3": 0.2755,
+    "fold4": 0.3218
+  },
+  "versions": {
+    "python": "3.13.16",
+    "torch": "2.11.0+cu130",
+    "transformers": "5.20.2"
+  },
+  "gpu": "Tesla T4",
+  "minutes": 45.7
+}
