@@ -3,3 +3,4 @@ name-that-llm/
 .DS_Store
 .ipynb_checkpoints/
 models/
+outputs/submission.parquet
