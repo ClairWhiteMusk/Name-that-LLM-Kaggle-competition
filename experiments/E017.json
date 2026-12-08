@@ -1,0 +1,313 @@
+{
+  "exp": "E017",
+  "desc": "E011 ＋ 兩個種子（42、2026）的 10 epoch DeBERTa：校正後機率各半，再以 1/3 和 E011 融合",
+  "base_exp": "E014",
+  "seed": 42,
+  "data": "train.csv（官方 2699 篇，無外部資料）",
+  "folds": "outputs/folds.csv（StratifiedGroupKFold 5 折，groups=prompt_id，random_state=42）",
+  "holdout": "outputs/holdout_prompts.json（30 prompts，只存預測、不評分）",
+  "deberta": {
+    "E014": {
+      "notebook": "19_deberta_kaggle",
+      "cfg": {
+        "epochs": 4,
+        "lr": 2e-05,
+        "max_len": 512
+      },
+      "dir": "outputs/deberta",
+      "T_deb_all": 0.6237,
+      "T_deb_by_fold": {
+        "fold0": 0.6275,
+        "fold1": 0.6036,
+        "fold2": 0.6152,
+        "fold3": 0.6142,
+        "fold4": 0.6574
+      },
+      "cv_ba_raw": 0.2297
+    },
+    "E015": {
+      "notebook": "22_deberta_longer_kaggle",
+      "cfg": {
+        "epochs": 10,
+        "lr": 3e-05,
+        "max_len": 512
+      },
+      "dir": "outputs/deberta_e015",
+      "T_deb_all": 1.4826,
+      "T_deb_by_fold": {
+        "fold0": 1.5395,
+        "fold1": 1.4358,
+        "fold2": 1.4319,
+        "fold3": 1.482,
+        "fold4": 1.5182
+      },
+      "cv_ba_raw": 0.2784
+    },
+    "E017": {
+      "notebook": "25_deberta_seed2_kaggle",
+      "cfg": {
+        "epochs": 10,
+        "lr": 3e-05,
+        "max_len": 512
+      },
+      "dir": "outputs/deberta_e017",
+      "T_deb_all": 1.4834,
+      "T_deb_by_fold": {
+        "fold0": 1.4803,
+        "fold1": 1.4284,
+        "fold2": 1.4693,
+        "fold3": 1.5354,
+        "fold4": 1.5031
+      },
+      "cv_ba_raw": 0.2982,
+      "kaggle_version": "25_deberta_seed2_kaggle Version 1 of 1",
+      "download_note": "holdout 檔下載時被瀏覽器改名成「(1)」，已改回；確認和 19、22 的不同"
+    }
+  },
+  "deberta_mix": {
+    "method": "p_DeB = 0.5·softmax(z42/T42) + 0.5·softmax(z2026/T2026)",
+    "per_fold_raw": {
+      "E015": {
+        "fold0": 0.2575,
+        "fold1": 0.2685,
+        "fold2": 0.2685,
+        "fold3": 0.2755,
+        "fold4": 0.3218
+      },
+      "E017": {
+        "fold0": 0.3475,
+        "fold1": 0.2662,
+        "fold2": 0.287,
+        "fold3": 0.2917,
+        "fold4": 0.2986
+      },
+      "MIX": {
+        "fold0": 0.3452,
+        "fold1": 0.2801,
+        "fold2": 0.294,
+        "fold3": 0.3426,
+        "fold4": 0.3356
+      }
+    },
+    "seed_fold_corr": -0.187,
+    "cv_ba_raw": 0.3195,
+    "agreement": {
+      "兩個都對": 344,
+      "只有種子 42 對": 257,
+      "只有種子 2026 對": 300,
+      "兩個都錯": 1258
+    }
+  },
+  "fusion": {
+    "method": "p = (2/3)·p_E011 + (1/3)·p_DeB",
+    "W_DEB": 0.3333
+  },
+  "eval": "每個驗證 prompt 拆成 1–8 篇的模擬測試集，重複 10 次；所有模型共用同一組拆分；融合在每次拆分內做",
+  "classes": [
+    "claude-fable-5",
+    "claude-opus-4-6",
+    "claude-opus-4-8",
+    "claude-opus-5",
+    "claude-sonnet-5",
+    "gemini-3.1-pro-preview",
+    "gemini-3.6-flash",
+    "gemini-3.7-flash",
+    "gemini-3.8-flash",
+    "glm-5.3",
+    "glm-5.3-flash",
+    "gpt-5.5",
+    "gpt-5.6-luna",
+    "gpt-5.6-sol",
+    "gpt-5.6-terra",
+    "gpt-6-astra",
+    "kimi-k3",
+    "qwen3.8-max"
+  ],
+  "oof_file": "outputs/oof_E017.npy",
+  "results": {
+    "E011": {
+      "cv_ba_mean": 0.3461,
+      "cv_ba_std": 0.0193,
+      "family_acc": 0.7063,
+      "sibling_acc": 0.5003,
+      "log_loss": 1.9202,
+      "min_recall": 0.1333,
+      "min_recall_model": "glm-5.3"
+    },
+    "E014": {
+      "cv_ba_mean": 0.3608,
+      "cv_ba_std": 0.017,
+      "family_acc": 0.7175,
+      "sibling_acc": 0.5055,
+      "log_loss": 1.8969,
+      "min_recall": 0.1167,
+      "min_recall_model": "glm-5.3"
+    },
+    "E015": {
+      "cv_ba_mean": 0.3713,
+      "cv_ba_std": 0.0285,
+      "family_acc": 0.7304,
+      "sibling_acc": 0.5168,
+      "log_loss": 1.8618,
+      "min_recall": 0.1417,
+      "min_recall_model": "glm-5.3"
+    },
+    "E017s": {
+      "cv_ba_mean": 0.3784,
+      "cv_ba_std": 0.0211,
+      "family_acc": 0.729,
+      "sibling_acc": 0.5248,
+      "log_loss": 1.8436,
+      "min_recall": 0.1583,
+      "min_recall_model": "glm-5.3"
+    },
+    "E017": {
+      "cv_ba_mean": 0.3812,
+      "cv_ba_std": 0.0279,
+      "family_acc": 0.7388,
+      "sibling_acc": 0.5223,
+      "log_loss": 1.845,
+      "min_recall": 0.1333,
+      "min_recall_model": "glm-5.3"
+    },
+    "E017x3": {
+      "cv_ba_mean": 0.3775,
+      "cv_ba_std": 0.0238,
+      "family_acc": 0.7346,
+      "sibling_acc": 0.517,
+      "log_loss": 1.8576,
+      "min_recall": 0.1333,
+      "min_recall_model": "glm-5.3"
+    }
+  },
+  "per_fold_ba": {
+    "E011": {
+      "fold0": 0.3622,
+      "fold1": 0.3255,
+      "fold2": 0.3403,
+      "fold3": 0.3745,
+      "fold4": 0.328
+    },
+    "E014": {
+      "fold0": 0.3647,
+      "fold1": 0.3368,
+      "fold2": 0.3604,
+      "fold3": 0.3889,
+      "fold4": 0.353
+    },
+    "E015": {
+      "fold0": 0.3708,
+      "fold1": 0.325,
+      "fold2": 0.3606,
+      "fold3": 0.4088,
+      "fold4": 0.3914
+    },
+    "E017s": {
+      "fold0": 0.3873,
+      "fold1": 0.3405,
+      "fold2": 0.3782,
+      "fold3": 0.4049,
+      "fold4": 0.381
+    },
+    "E017": {
+      "fold0": 0.3914,
+      "fold1": 0.3317,
+      "fold2": 0.3762,
+      "fold3": 0.4162,
+      "fold4": 0.3903
+    },
+    "E017x3": {
+      "fold0": 0.3875,
+      "fold1": 0.3363,
+      "fold2": 0.3731,
+      "fold3": 0.409,
+      "fold4": 0.3815
+    }
+  },
+  "weight_curve_look_only": {
+    "0.00": 0.3461,
+    "0.05": 0.3535,
+    "0.10": 0.3588,
+    "0.15": 0.3641,
+    "0.20": 0.371,
+    "0.25": 0.375,
+    "0.30": 0.3798,
+    "0.333": 0.3812,
+    "0.35": 0.3819,
+    "0.40": 0.3848,
+    "0.45": 0.3862,
+    "0.50": 0.3831,
+    "0.55": 0.3787,
+    "0.60": 0.3702,
+    "0.65": 0.3646,
+    "0.70": 0.3571
+  },
+  "vs_base": {
+    "new": "E017",
+    "base": "E014",
+    "gain": 0.0204,
+    "half_std": 0.0139,
+    "passed": true,
+    "wins": 42.0,
+    "ties": 1.0,
+    "folds_up": 4.0
+  },
+  "look_only": {
+    "E017_vs_E015": {
+      "new": "E017",
+      "base": "E015",
+      "gain": 0.0098,
+      "half_std": 0.0143,
+      "passed": false,
+      "wins": 42.0,
+      "ties": 1.0,
+      "folds_up": 4.0
+    },
+    "E017s_vs_E014": {
+      "new": "E017s",
+      "base": "E014",
+      "gain": 0.0176,
+      "half_std": 0.0105,
+      "passed": true,
+      "wins": 46.0,
+      "ties": 2.0,
+      "folds_up": 5.0
+    },
+    "E017x3_vs_E014": {
+      "new": "E017x3",
+      "base": "E014",
+      "gain": 0.0168,
+      "half_std": 0.0119,
+      "passed": true,
+      "wins": 44.0,
+      "ties": 1.0,
+      "folds_up": 4.0
+    },
+    "E017x3_vs_E017": {
+      "new": "E017x3",
+      "base": "E017",
+      "gain": -0.0037,
+      "half_std": 0.0139,
+      "passed": false,
+      "wins": 14.0,
+      "ties": 1.0,
+      "folds_up": 1.0
+    }
+  },
+  "decision": "有改善 → 採用 E017",
+  "submission": {
+    "members": "E011 ＋ 種子 42 的 DeBERTa（22）＋ 種子 2026 的 DeBERTa（25）",
+    "W_DEB_total": 0.3333,
+    "mix": "各半",
+    "T_DEB": {
+      "E015": 1.4826,
+      "E017": 1.4834
+    },
+    "kaggle_outputs": {
+      "E015": "22_deberta_longer_kaggle Version 1",
+      "E017": "25_deberta_seed2_kaggle Version 1"
+    }
+  },
+  "settings_selected_on": "26-0 事先固定（兩個種子各半、總權重 1/3）；E017s、E017x3 和權重曲線只看",
+  "holdout_ba": "未評分（鎖定）"
+}
