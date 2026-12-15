@@ -1,0 +1,486 @@
+{
+  "exp": "E019",
+  "desc": "E018 ＋ 外部資料（Open Pool 25,200 篇）訓練的字元 LR：½ E011 ＋ ¼ DeBERTa（E018）＋ ¼ CHARP",
+  "base_exp": "E018",
+  "seed": 42,
+  "data": "train.csv（官方 2699 篇，無外部資料）",
+  "folds": "outputs/folds.csv（StratifiedGroupKFold 5 折，groups=prompt_id，random_state=42）",
+  "holdout": "outputs/holdout_prompts.json（30 prompts，只存預測、不評分）",
+  "external_data": {
+    "file": "external/ntl_open_pool.parquet",
+    "kaggle": "crtproduction/name-that-llm-open-pool",
+    "filter_steps": {
+      "原始": 478404,
+      "40–250 字": 470888,
+      "排除 5 個旗標": 376226,
+      "排除服務模型不符": 374600,
+      "排除和官方題目太像": 368753,
+      "每類抽 1,400 篇": 25200
+    },
+    "flags_excluded": [
+      "flag_kb_proxy",
+      "flag_kb_proxy_after_ruling",
+      "flag_gemini37_routing_risk",
+      "flag_near_train_prompt",
+      "flag_train_prompt_regen"
+    ],
+    "words": [
+      40,
+      250
+    ],
+    "topic_filter": {
+      "method": "word TF-IDF（官方文章 fit）最大 cosine",
+      "pct_of_official_other_prompt": 99,
+      "threshold": 0.2346
+    },
+    "sample": {
+      "per_class": 1400,
+      "seed": 42,
+      "ids_file": "outputs/charpool_e019/pool_sample_ids.csv",
+      "sha1": "b7c3a2063c4aae54a62a4cc0ac2d6aa7f48b6e60"
+    },
+    "used_in": "只加進每一折的訓練部分；驗證折和 holdout 只用官方資料"
+  },
+  "charp": {
+    "tfidf": {
+      "analyzer": "char",
+      "ngram_range": [
+        1,
+        5
+      ],
+      "lowercase": false,
+      "sublinear_tf": true,
+      "min_df": 3,
+      "max_features": 300000
+    },
+    "lr": {
+      "C": 4.0,
+      "max_iter": 300
+    },
+    "official_weight": 2.0,
+    "prompt_centering": false,
+    "per_fold_log": [
+      {
+        "fold": 0,
+        "訓練篇數（官方＋外部）": 26928,
+        "特徵數": 300000,
+        "LR 迭代次數": 103,
+        "單篇 BA": 0.3988,
+        "秒數": 278.3
+      },
+      {
+        "fold": 1,
+        "訓練篇數（官方＋外部）": 26927,
+        "特徵數": 300000,
+        "LR 迭代次數": 143,
+        "單篇 BA": 0.4144,
+        "秒數": 371.5
+      },
+      {
+        "fold": 2,
+        "訓練篇數（官方＋外部）": 26927,
+        "特徵數": 300000,
+        "LR 迭代次數": 111,
+        "單篇 BA": 0.412,
+        "秒數": 298.8
+      },
+      {
+        "fold": 3,
+        "訓練篇數（官方＋外部）": 26927,
+        "特徵數": 300000,
+        "LR 迭代次數": 109,
+        "單篇 BA": 0.4236,
+        "秒數": 323.3
+      },
+      {
+        "fold": 4,
+        "訓練篇數（官方＋外部）": 26927,
+        "特徵數": 300000,
+        "LR 迭代次數": 114,
+        "單篇 BA": 0.3634,
+        "秒數": 289.2
+      }
+    ]
+  },
+  "deberta": {
+    "E014": {
+      "notebook": "19_deberta_kaggle",
+      "cfg": {
+        "epochs": 4,
+        "lr": 2e-05,
+        "max_len": 512
+      },
+      "dir": "outputs/deberta",
+      "T_deb_all": 0.6237,
+      "T_deb_by_fold": {
+        "fold0": 0.6275,
+        "fold1": 0.6036,
+        "fold2": 0.6152,
+        "fold3": 0.6142,
+        "fold4": 0.6574
+      },
+      "cv_ba_raw": 0.2297
+    },
+    "E015": {
+      "notebook": "22_deberta_longer_kaggle",
+      "cfg": {
+        "epochs": 10,
+        "lr": 3e-05,
+        "max_len": 512
+      },
+      "dir": "outputs/deberta_e015",
+      "T_deb_all": 1.4826,
+      "T_deb_by_fold": {
+        "fold0": 1.5395,
+        "fold1": 1.4358,
+        "fold2": 1.4319,
+        "fold3": 1.482,
+        "fold4": 1.5182
+      },
+      "cv_ba_raw": 0.2784
+    },
+    "E017": {
+      "notebook": "25_deberta_seed2_kaggle",
+      "cfg": {
+        "epochs": 10,
+        "lr": 3e-05,
+        "max_len": 512
+      },
+      "dir": "outputs/deberta_e017",
+      "T_deb_all": 1.4834,
+      "T_deb_by_fold": {
+        "fold0": 1.4803,
+        "fold1": 1.4284,
+        "fold2": 1.4693,
+        "fold3": 1.5354,
+        "fold4": 1.5031
+      },
+      "cv_ba_raw": 0.2982
+    },
+    "E018S": {
+      "notebook": "29_deberta_seed3_kaggle",
+      "cfg": {
+        "epochs": 10,
+        "lr": 3e-05,
+        "max_len": 512
+      },
+      "dir": "outputs/deberta_e018_seed777",
+      "T_deb_all": 1.5035,
+      "T_deb_by_fold": {
+        "fold0": 1.4956,
+        "fold1": 1.446,
+        "fold2": 1.5161,
+        "fold3": 1.5647,
+        "fold4": 1.4945
+      },
+      "cv_ba_raw": 0.2899
+    },
+    "E018L": {
+      "notebook": "28_deberta_large_kaggle",
+      "cfg": {
+        "epochs": 10,
+        "lr": 2e-05,
+        "max_len": 512
+      },
+      "dir": "outputs/deberta_e018_large",
+      "T_deb_all": 1.7703,
+      "T_deb_by_fold": {
+        "fold0": 1.7999,
+        "fold1": 1.7544,
+        "fold2": 1.7585,
+        "fold3": 1.7828,
+        "fold4": 1.756
+      },
+      "cv_ba_raw": 0.3335
+    },
+    "CHARP": {
+      "notebook": "32_open_pool_fusion",
+      "cfg": {
+        "epochs": null,
+        "lr": {
+          "C": 4.0,
+          "max_iter": 300
+        },
+        "max_len": null
+      },
+      "dir": "outputs/charpool_e019",
+      "T_deb_all": 0.6652,
+      "T_deb_by_fold": {
+        "fold0": 0.6581,
+        "fold1": 0.6684,
+        "fold2": 0.6653,
+        "fold3": 0.6733,
+        "fold4": 0.661
+      },
+      "cv_ba_raw": 0.4024
+    }
+  },
+  "deberta_mix": {
+    "method": "各成員 softmax(z/T) 的加權平均",
+    "mixes": {
+      "BASE2": {
+        "E015": 0.5,
+        "E017": 0.5
+      },
+      "BASE3": {
+        "E015": 0.3333,
+        "E017": 0.3333,
+        "E018S": 0.3333
+      },
+      "MAIN": {
+        "E018L": 0.5,
+        "E015": 0.1667,
+        "E017": 0.1667,
+        "E018S": 0.1667
+      },
+      "MAIN_P": {
+        "E018L": 0.25,
+        "E015": 0.0833,
+        "E017": 0.0833,
+        "E018S": 0.0833,
+        "CHARP": 0.5
+      }
+    },
+    "per_fold_raw": {
+      "CHARP": {
+        "fold0": 0.3988,
+        "fold1": 0.4144,
+        "fold2": 0.412,
+        "fold3": 0.4236,
+        "fold4": 0.3634
+      },
+      "E018L": {
+        "fold0": 0.3619,
+        "fold1": 0.2894,
+        "fold2": 0.331,
+        "fold3": 0.3472,
+        "fold4": 0.338
+      },
+      "BASE3": {
+        "fold0": 0.3405,
+        "fold1": 0.294,
+        "fold2": 0.3032,
+        "fold3": 0.375,
+        "fold4": 0.3333
+      },
+      "MAIN": {
+        "fold0": 0.3805,
+        "fold1": 0.3102,
+        "fold2": 0.3264,
+        "fold3": 0.3912,
+        "fold4": 0.3542
+      },
+      "MAIN_P": {
+        "fold0": 0.4476,
+        "fold1": 0.4306,
+        "fold2": 0.4537,
+        "fold3": 0.4722,
+        "fold4": 0.463
+      }
+    },
+    "charp_vs_main_fold_corr": -0.032,
+    "agreement_charp_vs_main": {
+      "兩個都對": 397,
+      "只有 CHARP 對": 472,
+      "只有 DeBERTa 對": 364,
+      "兩個都錯": 926
+    }
+  },
+  "fusion": {
+    "method": "p = ½·p_E011 + ½·p_MAIN_P = ½·p_E011 + ¼·p_DeB(E018) + ¼·p_CHARP",
+    "W_P": 0.5
+  },
+  "eval": "每個驗證 prompt 拆成 1–8 篇的模擬測試集，重複 10 次；所有模型共用同一組拆分；融合在每次拆分內做",
+  "classes": [
+    "claude-fable-5",
+    "claude-opus-4-6",
+    "claude-opus-4-8",
+    "claude-opus-5",
+    "claude-sonnet-5",
+    "gemini-3.1-pro-preview",
+    "gemini-3.6-flash",
+    "gemini-3.7-flash",
+    "gemini-3.8-flash",
+    "glm-5.3",
+    "glm-5.3-flash",
+    "gpt-5.5",
+    "gpt-5.6-luna",
+    "gpt-5.6-sol",
+    "gpt-5.6-terra",
+    "gpt-6-astra",
+    "kimi-k3",
+    "qwen3.8-max"
+  ],
+  "oof_file": "outputs/oof_E019.npy",
+  "results": {
+    "E011": {
+      "cv_ba_mean": 0.3461,
+      "cv_ba_std": 0.0193,
+      "family_acc": 0.7063,
+      "sibling_acc": 0.5003,
+      "log_loss": 1.9202,
+      "min_recall": 0.1333,
+      "min_recall_model": "glm-5.3"
+    },
+    "E017": {
+      "cv_ba_mean": 0.3812,
+      "cv_ba_std": 0.0279,
+      "family_acc": 0.7388,
+      "sibling_acc": 0.5223,
+      "log_loss": 1.845,
+      "min_recall": 0.1333,
+      "min_recall_model": "glm-5.3"
+    },
+    "E018": {
+      "cv_ba_mean": 0.4001,
+      "cv_ba_std": 0.0262,
+      "family_acc": 0.7536,
+      "sibling_acc": 0.5341,
+      "log_loss": 1.8186,
+      "min_recall": 0.15,
+      "min_recall_model": "glm-5.3"
+    },
+    "E019": {
+      "cv_ba_mean": 0.4449,
+      "cv_ba_std": 0.025,
+      "family_acc": 0.7679,
+      "sibling_acc": 0.5862,
+      "log_loss": 1.7129,
+      "min_recall": 0.1583,
+      "min_recall_model": "glm-5.3"
+    },
+    "E019c": {
+      "cv_ba_mean": 0.4174,
+      "cv_ba_std": 0.0176,
+      "family_acc": 0.7434,
+      "sibling_acc": 0.5614,
+      "log_loss": 1.7483,
+      "min_recall": 0.1167,
+      "min_recall_model": "glm-5.3"
+    }
+  },
+  "per_fold_ba": {
+    "E011": {
+      "fold0": 0.3622,
+      "fold1": 0.3255,
+      "fold2": 0.3403,
+      "fold3": 0.3745,
+      "fold4": 0.328
+    },
+    "E017": {
+      "fold0": 0.3914,
+      "fold1": 0.3317,
+      "fold2": 0.3762,
+      "fold3": 0.4162,
+      "fold4": 0.3903
+    },
+    "E018": {
+      "fold0": 0.4124,
+      "fold1": 0.3542,
+      "fold2": 0.3889,
+      "fold3": 0.4271,
+      "fold4": 0.4178
+    },
+    "E019": {
+      "fold0": 0.44,
+      "fold1": 0.4141,
+      "fold2": 0.4255,
+      "fold3": 0.4836,
+      "fold4": 0.4613
+    },
+    "E019c": {
+      "fold0": 0.4232,
+      "fold1": 0.4016,
+      "fold2": 0.4051,
+      "fold3": 0.4493,
+      "fold4": 0.4079
+    }
+  },
+  "weight_curve_look_only": {
+    "0.00": 0.3461,
+    "0.05": 0.3585,
+    "0.10": 0.3687,
+    "0.15": 0.3804,
+    "0.20": 0.3914,
+    "0.25": 0.403,
+    "0.30": 0.4133,
+    "0.333": 0.4181,
+    "0.35": 0.4202,
+    "0.40": 0.429,
+    "0.45": 0.4363,
+    "0.50": 0.4449,
+    "0.55": 0.449,
+    "0.60": 0.4537,
+    "0.65": 0.4548,
+    "0.70": 0.4564
+  },
+  "vs_base": {
+    "new": "E019",
+    "base": "E018",
+    "gain": 0.0448,
+    "half_std": 0.0131,
+    "passed": true,
+    "wins": 50.0,
+    "ties": 0.0,
+    "folds_up": 5.0
+  },
+  "look_only": {
+    "E019c_vs_E018": {
+      "new": "E019c",
+      "base": "E018",
+      "gain": 0.0174,
+      "half_std": 0.0131,
+      "passed": true,
+      "wins": 40.0,
+      "ties": 0.0,
+      "folds_up": 4.0
+    },
+    "E019_vs_E019c": {
+      "new": "E019",
+      "base": "E019c",
+      "gain": 0.0275,
+      "half_std": 0.0125,
+      "passed": true,
+      "wins": 48.0,
+      "ties": 0.0,
+      "folds_up": 5.0
+    }
+  },
+  "charp_share_curve_look_only": {
+    "0.0": 0.3999,
+    "0.25": 0.4346,
+    "0.5": 0.4449,
+    "0.75": 0.435,
+    "1.0": 0.4196
+  },
+  "decision": "有改善 → 採用 E019",
+  "submission": {
+    "members": "E011 ＋ large（28）＋ base 三個種子（22、25、29）＋ CHARP（提交時用全部官方文章重訓）",
+    "W_P_total": 0.5,
+    "mix": {
+      "E018L": 0.25,
+      "E015": 0.0833,
+      "E017": 0.0833,
+      "E018S": 0.0833,
+      "CHARP": 0.5
+    },
+    "T_DEB": {
+      "E015": 1.4826,
+      "E017": 1.4834,
+      "E018S": 1.5035,
+      "E018L": 1.7703,
+      "CHARP": 0.6652
+    },
+    "kaggle_outputs": {
+      "E015": "22_deberta_longer_kaggle Version 1",
+      "E017": "25_deberta_seed2_kaggle Version 1",
+      "E018S": "29_deberta_seed3_kaggle Version 1",
+      "E018L": "28_deberta_large_kaggle Version 4"
+    },
+    "kaggle_datasets": [
+      "crtproduction/name-that-llm-open-pool"
+    ]
+  },
+  "settings_selected_on": "32-0 事先固定（照組員的 CHARP 設定、主題門檻第 99 百分位、E011 ½／DeBERTa ¼／CHARP ¼）；fold 0 試跑只量時間；E019c 和兩條曲線只看",
+  "holdout_ba": "未評分（鎖定）"
+}

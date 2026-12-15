@@ -1,0 +1,54 @@
+{
+  "cfg": {
+    "tfidf": {
+      "analyzer": "char",
+      "ngram_range": [
+        1,
+        5
+      ],
+      "lowercase": false,
+      "sublinear_tf": true,
+      "min_df": 3,
+      "max_features": 300000
+    },
+    "lr": {
+      "C": 4.0,
+      "max_iter": 300
+    },
+    "official_weight": 2.0,
+    "pool_per_class": 1400,
+    "pool_seed": 42,
+    "topic_pct": 99,
+    "sample_sha1": "b7c3a2063c4aae54a62a4cc0ac2d6aa7f48b6e60",
+    "ids_sha1": "c7a42bd5997f7520573d4bcb7af0befe8e267047"
+  },
+  "steps": {
+    "原始": 478404,
+    "40–250 字": 470888,
+    "排除 5 個旗標": 376226,
+    "排除服務模型不符": 374600,
+    "排除和官方題目太像": 368753,
+    "每類抽 1,400 篇": 25200
+  },
+  "topic_thr": 0.2346387636968777,
+  "classes": [
+    "claude-fable-5",
+    "claude-opus-4-6",
+    "claude-opus-4-8",
+    "claude-opus-5",
+    "claude-sonnet-5",
+    "gemini-3.1-pro-preview",
+    "gemini-3.6-flash",
+    "gemini-3.7-flash",
+    "gemini-3.8-flash",
+    "glm-5.3",
+    "glm-5.3-flash",
+    "gpt-5.5",
+    "gpt-5.6-luna",
+    "gpt-5.6-sol",
+    "gpt-5.6-terra",
+    "gpt-6-astra",
+    "kimi-k3",
+    "qwen3.8-max"
+  ]
+}

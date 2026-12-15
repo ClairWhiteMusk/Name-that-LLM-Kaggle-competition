@@ -4,3 +4,4 @@ name-that-llm/
 .ipynb_checkpoints/
 models/
 outputs/submission.parquet
+external/
