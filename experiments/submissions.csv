@@ -7,3 +7,4 @@ date,exp,notebook_version,cv_ba,public_lb,note
 2026-12-15,E018,Version 1 of 1,0.4001,0.381,E011 與 DeBERTa 融合，DeBERTa 佔 1/3：large（28 Version 4）½、base 三個種子（22、25、29）各 1/6，各自溫度縮放（30-0 事先固定），LB 比 E017 高 0.007
 2026-12-15,E019,Version 1,0.4449,0.437,E011 ½ ＋ DeBERTa ¼（同 E018）＋ CHARP ¼（字元 LR，官方 ×2 ＋ Open Pool 抽樣 25,200 篇，32-0 事先固定），LB 比 E018 高 0.056
 2026-12-16,E020,Version 1,0.4684,0.436,同 E019 但 CHARP 的外部資料每類 2,800 篇（34-0 事先固定）；LB 比 E019 低 0.001，CV 進步沒有轉移
+2026-12-17,E023,Version 1,0.4877,0.455,E011 ½ ＋ ½ ×（⅓ DeBERTa ＋ ⅓ CHARP2 ＋ ⅓ Qwen3-8B QLoRA，39 的 5 個 LoRA）（40-0 事先固定）；LB 比 E019 高 0.018
