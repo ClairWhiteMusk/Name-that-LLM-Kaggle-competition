@@ -1,0 +1,127 @@
+{
+  "exp": "E024Q",
+  "notebook": "42_qwen_pool_reader_kaggle",
+  "smoke": false,
+  "cfg": {
+    "model_path": "/kaggle/input/models/qwen-lm/qwen-3/transformers/8b-base/1",
+    "work": "/kaggle/working",
+    "smoke": false,
+    "n_classes": 18,
+    "max_len": 384,
+    "layer_frac": [
+      0.25,
+      0.4,
+      0.55,
+      0.7,
+      0.85,
+      1.0
+    ],
+    "lora_r": 16,
+    "lora_alpha": 32,
+    "lora_dropout": 0.05,
+    "target_modules": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj",
+      "gate_proj",
+      "up_proj",
+      "down_proj"
+    ],
+    "epochs": 1,
+    "lr": 0.0001,
+    "head_lr": 0.001,
+    "warmup_ratio": 0.03,
+    "weight_decay": 0.01,
+    "label_smoothing": 0.05,
+    "head_dropout": 0.1,
+    "micro_bs": 4,
+    "grad_accum": 4,
+    "eval_bs": 16,
+    "max_grad_norm": 1.0,
+    "seeds": {
+      "A": 42,
+      "B": 43
+    },
+    "budget_h": 8.0,
+    "infer_reserve_h": 0.6,
+    "speed_check_step": 50
+  },
+  "classes": [
+    "claude-fable-5",
+    "claude-opus-4-6",
+    "claude-opus-4-8",
+    "claude-opus-5",
+    "claude-sonnet-5",
+    "gemini-3.1-pro-preview",
+    "gemini-3.6-flash",
+    "gemini-3.7-flash",
+    "gemini-3.8-flash",
+    "glm-5.3",
+    "glm-5.3-flash",
+    "gpt-5.5",
+    "gpt-5.6-luna",
+    "gpt-5.6-sol",
+    "gpt-5.6-terra",
+    "gpt-6-astra",
+    "kimi-k3",
+    "qwen3.8-max"
+  ],
+  "readers_done": [
+    "A",
+    "B",
+    "AB"
+  ],
+  "pool_sample_sha1": {
+    "A": "e63a1a00d1fd59412962dfa703b3f079a895cae7",
+    "B": "311a79095da3d20d6cd9e4df5a8a62007f8bf0ce"
+  },
+  "per_reader_per_class": 2000,
+  "topic_thr": 0.2346387636968777,
+  "ids_sha1": "c7a42bd5997f7520573d4bcb7af0befe8e267047",
+  "done": [
+    {
+      "reader": "A",
+      "n_train": 36000,
+      "steps_done": 1106,
+      "steps_planned": 2250,
+      "train_hours": 3.594,
+      "predict_min": 8.7,
+      "official_ba_all_2699": 0.4753,
+      "mix_weights": [
+        0.171,
+        0.146,
+        0.175,
+        0.174,
+        0.169,
+        0.166
+      ],
+      "gpu": "Tesla T4"
+    },
+    {
+      "reader": "B",
+      "n_train": 36000,
+      "steps_done": 1051,
+      "steps_planned": 2250,
+      "train_hours": 3.745,
+      "predict_min": 9.3,
+      "official_ba_all_2699": 0.4709,
+      "mix_weights": [
+        0.166,
+        0.146,
+        0.174,
+        0.175,
+        0.173,
+        0.166
+      ],
+      "gpu": "Tesla T4"
+    }
+  ],
+  "versions": {
+    "python": "3.13.16",
+    "torch": "2.11.0+cu130",
+    "transformers": "5.20.2",
+    "peft": "0.22.0"
+  },
+  "hours_total": 4.02
+}

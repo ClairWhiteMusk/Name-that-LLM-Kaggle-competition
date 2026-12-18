@@ -1,0 +1,704 @@
+{
+  "exp": "E024",
+  "desc": "E023 再加 42 的 Qwen3-8B 外部資料讀者（A＋B）：½ E011 ＋ ½ ×（¼ DeBERTa（E018）＋ ¼ CHARP2 ＋ ¼ Qwen ＋ ¼ QwenPool）",
+  "base_exp": "E023",
+  "seed": 42,
+  "data": "train.csv（官方 2699 篇，無外部資料）",
+  "folds": "outputs/folds.csv（StratifiedGroupKFold 5 折，groups=prompt_id，random_state=42）",
+  "holdout": "outputs/holdout_prompts.json（30 prompts，只存預測、不評分）",
+  "external_data": {
+    "file": "external/ntl_open_pool.parquet",
+    "kaggle": "crtproduction/name-that-llm-open-pool",
+    "filter_steps": {
+      "原始": 478404,
+      "40–250 字": 470888,
+      "排除 5 個旗標": 376226,
+      "排除服務模型不符": 374600,
+      "排除和官方題目太像": 368753
+    },
+    "flags_excluded": [
+      "flag_kb_proxy",
+      "flag_kb_proxy_after_ruling",
+      "flag_gemini37_routing_risk",
+      "flag_near_train_prompt",
+      "flag_train_prompt_regen"
+    ],
+    "words": [
+      40,
+      250
+    ],
+    "topic_filter": {
+      "method": "word TF-IDF（官方文章 fit）最大 cosine",
+      "pct_of_official_other_prompt": 99,
+      "threshold": 0.2346
+    },
+    "sample": {
+      "per_class": 2800,
+      "seed": 42,
+      "ids_file": "outputs/charpool_e020/pool_sample_ids.csv",
+      "sha1": "dc494e20a930747d8eff99eb84eb2d6fb442fc24"
+    },
+    "used_in": "只加進每一折的訓練部分；驗證折和 holdout 只用官方資料",
+    "overlap_with_e019_sample": 25200
+  },
+  "qwen": {
+    "notebook": "39_qwen3_8b_qlora_kaggle",
+    "dir": "outputs/qwen3_8b_e023",
+    "cfg": {
+      "model_path": "/kaggle/input/models/qwen-lm/qwen-3/transformers/8b-base/1",
+      "work": "/kaggle/working",
+      "smoke": false,
+      "n_classes": 18,
+      "max_len": 384,
+      "lora_r": 16,
+      "lora_alpha": 32,
+      "lora_dropout": 0.05,
+      "target_modules": [
+        "q_proj",
+        "k_proj",
+        "v_proj",
+        "o_proj",
+        "gate_proj",
+        "up_proj",
+        "down_proj"
+      ],
+      "epochs": 1,
+      "lr": 0.0001,
+      "warmup_ratio": 0.05,
+      "micro_bs": 4,
+      "grad_accum": 4,
+      "eval_bs": 16,
+      "max_grad_norm": 1.0,
+      "official_repeat": 2,
+      "seed": 42,
+      "budget_h": 10.5,
+      "est_fold_h": 3.2,
+      "infer_margin_h": 0.3
+    },
+    "versions": {
+      "python": "3.13.16",
+      "torch": "2.11.0+cu130",
+      "transformers": "5.20.2",
+      "peft": "0.22.0"
+    },
+    "hours_total": 6.69,
+    "pool_train_per_class": 300
+  },
+  "qwen_pool": {
+    "notebook": "42_qwen_pool_reader_kaggle",
+    "dir": "outputs/qwen_pool_e024",
+    "cfg": {
+      "model_path": "/kaggle/input/models/qwen-lm/qwen-3/transformers/8b-base/1",
+      "work": "/kaggle/working",
+      "smoke": false,
+      "n_classes": 18,
+      "max_len": 384,
+      "layer_frac": [
+        0.25,
+        0.4,
+        0.55,
+        0.7,
+        0.85,
+        1.0
+      ],
+      "lora_r": 16,
+      "lora_alpha": 32,
+      "lora_dropout": 0.05,
+      "target_modules": [
+        "q_proj",
+        "k_proj",
+        "v_proj",
+        "o_proj",
+        "gate_proj",
+        "up_proj",
+        "down_proj"
+      ],
+      "epochs": 1,
+      "lr": 0.0001,
+      "head_lr": 0.001,
+      "warmup_ratio": 0.03,
+      "weight_decay": 0.01,
+      "label_smoothing": 0.05,
+      "head_dropout": 0.1,
+      "micro_bs": 4,
+      "grad_accum": 4,
+      "eval_bs": 16,
+      "max_grad_norm": 1.0,
+      "seeds": {
+        "A": 42,
+        "B": 43
+      },
+      "budget_h": 8.0,
+      "infer_reserve_h": 0.6,
+      "speed_check_step": 50
+    },
+    "done": [
+      {
+        "reader": "A",
+        "n_train": 36000,
+        "steps_done": 1106,
+        "steps_planned": 2250,
+        "train_hours": 3.594,
+        "predict_min": 8.7,
+        "official_ba_all_2699": 0.4753,
+        "mix_weights": [
+          0.171,
+          0.146,
+          0.175,
+          0.174,
+          0.169,
+          0.166
+        ],
+        "gpu": "Tesla T4"
+      },
+      {
+        "reader": "B",
+        "n_train": 36000,
+        "steps_done": 1051,
+        "steps_planned": 2250,
+        "train_hours": 3.745,
+        "predict_min": 9.3,
+        "official_ba_all_2699": 0.4709,
+        "mix_weights": [
+          0.166,
+          0.146,
+          0.174,
+          0.175,
+          0.173,
+          0.166
+        ],
+        "gpu": "Tesla T4"
+      }
+    ],
+    "pool_sample_sha1": {
+      "A": "e63a1a00d1fd59412962dfa703b3f079a895cae7",
+      "B": "311a79095da3d20d6cd9e4df5a8a62007f8bf0ce"
+    },
+    "per_reader_per_class": 2000,
+    "topic_thr": 0.2346387636968777,
+    "versions": {
+      "python": "3.13.16",
+      "torch": "2.11.0+cu130",
+      "transformers": "5.20.2",
+      "peft": "0.22.0"
+    },
+    "hours_total": 4.02,
+    "reference": "Kaggle discussion 767293（多層平均、只用外部資料訓練讀者）"
+  },
+  "deberta": {
+    "E014": {
+      "notebook": "19_deberta_kaggle",
+      "dir": "outputs/deberta",
+      "T_deb_all": 0.6237,
+      "T_deb_by_fold": {
+        "fold0": 0.6275,
+        "fold1": 0.6036,
+        "fold2": 0.6152,
+        "fold3": 0.6142,
+        "fold4": 0.6574
+      }
+    },
+    "E015": {
+      "notebook": "22_deberta_longer_kaggle",
+      "dir": "outputs/deberta_e015",
+      "T_deb_all": 1.4826,
+      "T_deb_by_fold": {
+        "fold0": 1.5395,
+        "fold1": 1.4358,
+        "fold2": 1.4319,
+        "fold3": 1.482,
+        "fold4": 1.5182
+      }
+    },
+    "E017": {
+      "notebook": "25_deberta_seed2_kaggle",
+      "dir": "outputs/deberta_e017",
+      "T_deb_all": 1.4834,
+      "T_deb_by_fold": {
+        "fold0": 1.4803,
+        "fold1": 1.4284,
+        "fold2": 1.4693,
+        "fold3": 1.5354,
+        "fold4": 1.5031
+      }
+    },
+    "E018S": {
+      "notebook": "29_deberta_seed3_kaggle",
+      "dir": "outputs/deberta_e018_seed777",
+      "T_deb_all": 1.5035,
+      "T_deb_by_fold": {
+        "fold0": 1.4956,
+        "fold1": 1.446,
+        "fold2": 1.5161,
+        "fold3": 1.5647,
+        "fold4": 1.4945
+      }
+    },
+    "E018L": {
+      "notebook": "28_deberta_large_kaggle",
+      "dir": "outputs/deberta_e018_large",
+      "T_deb_all": 1.7703,
+      "T_deb_by_fold": {
+        "fold0": 1.7999,
+        "fold1": 1.7544,
+        "fold2": 1.7585,
+        "fold3": 1.7828,
+        "fold4": 1.756
+      }
+    },
+    "CHARP": {
+      "notebook": "34_open_pool_more",
+      "dir": "outputs/charpool_e019",
+      "T_deb_all": 0.6652,
+      "T_deb_by_fold": {
+        "fold0": 0.6581,
+        "fold1": 0.6684,
+        "fold2": 0.6653,
+        "fold3": 0.6733,
+        "fold4": 0.661
+      }
+    },
+    "CHARP2": {
+      "notebook": "34_open_pool_more",
+      "dir": "outputs/charpool_e020",
+      "T_deb_all": 0.747,
+      "T_deb_by_fold": {
+        "fold0": 0.7378,
+        "fold1": 0.7461,
+        "fold2": 0.7476,
+        "fold3": 0.7548,
+        "fold4": 0.7488
+      }
+    },
+    "QWEN": {
+      "notebook": "39_qwen3_8b_qlora_kaggle",
+      "dir": "outputs/qwen3_8b_e023",
+      "T_deb_all": 0.9986,
+      "T_deb_by_fold": {
+        "fold0": 1.023,
+        "fold1": 0.9846,
+        "fold2": 0.9908,
+        "fold3": 0.9954,
+        "fold4": 0.9993
+      }
+    },
+    "QWENP_A": {
+      "notebook": "42_qwen_pool_reader_kaggle",
+      "dir": "outputs/qwen_pool_e024",
+      "T_deb_all": 0.8254,
+      "T_deb_by_fold": {
+        "fold0": 0.8256,
+        "fold1": 0.8162,
+        "fold2": 0.8232,
+        "fold3": 0.8245,
+        "fold4": 0.8371
+      }
+    },
+    "QWENP_B": {
+      "notebook": "42_qwen_pool_reader_kaggle",
+      "dir": "outputs/qwen_pool_e024",
+      "T_deb_all": 0.8338,
+      "T_deb_by_fold": {
+        "fold0": 0.8388,
+        "fold1": 0.8196,
+        "fold2": 0.8335,
+        "fold3": 0.8303,
+        "fold4": 0.8465
+      }
+    },
+    "QWENP": {
+      "notebook": "42_qwen_pool_reader_kaggle",
+      "dir": "outputs/qwen_pool_e024",
+      "T_deb_all": 0.7826,
+      "T_deb_by_fold": {
+        "fold0": 0.7843,
+        "fold1": 0.7704,
+        "fold2": 0.7825,
+        "fold3": 0.7786,
+        "fold4": 0.7967
+      }
+    }
+  },
+  "mixes": {
+    "BASE2": {
+      "E015": 0.5,
+      "E017": 0.5
+    },
+    "BASE3": {
+      "E015": 0.3333,
+      "E017": 0.3333,
+      "E018S": 0.3333
+    },
+    "MAIN": {
+      "E018L": 0.5,
+      "E015": 0.1667,
+      "E017": 0.1667,
+      "E018S": 0.1667
+    },
+    "MAIN_P": {
+      "E018L": 0.25,
+      "E015": 0.0833,
+      "E017": 0.0833,
+      "E018S": 0.0833,
+      "CHARP": 0.5
+    },
+    "MAIN_P2": {
+      "E018L": 0.25,
+      "E015": 0.0833,
+      "E017": 0.0833,
+      "E018S": 0.0833,
+      "CHARP2": 0.5
+    },
+    "MAIN_PQ": {
+      "E018L": 0.1667,
+      "E015": 0.0556,
+      "E017": 0.0556,
+      "E018S": 0.0556,
+      "CHARP2": 0.3333,
+      "QWEN": 0.3333
+    },
+    "PQ": {
+      "CHARP2": 0.5,
+      "QWEN": 0.5
+    },
+    "MAIN_PQR": {
+      "E018L": 0.125,
+      "E015": 0.0417,
+      "E017": 0.0417,
+      "E018S": 0.0417,
+      "CHARP2": 0.25,
+      "QWEN": 0.25,
+      "QWENP": 0.25
+    },
+    "MAIN_PR": {
+      "E018L": 0.1667,
+      "E015": 0.0556,
+      "E017": 0.0556,
+      "E018S": 0.0556,
+      "CHARP2": 0.3333,
+      "QWENP": 0.3333
+    },
+    "MAIN_PQA": {
+      "E018L": 0.125,
+      "E015": 0.0417,
+      "E017": 0.0417,
+      "E018S": 0.0417,
+      "CHARP2": 0.25,
+      "QWEN": 0.25,
+      "QWENP_A": 0.25
+    }
+  },
+  "per_fold_raw": {
+    "QWENP_A": {
+      "fold0": 0.4726,
+      "fold1": 0.4815,
+      "fold2": 0.4514,
+      "fold3": 0.4699,
+      "fold4": 0.4931
+    },
+    "QWENP_B": {
+      "fold0": 0.4775,
+      "fold1": 0.463,
+      "fold2": 0.4444,
+      "fold3": 0.463,
+      "fold4": 0.4884
+    },
+    "QWENP": {
+      "fold0": 0.4865,
+      "fold1": 0.4699,
+      "fold2": 0.4884,
+      "fold3": 0.4745,
+      "fold4": 0.5093
+    },
+    "QWEN": {
+      "fold0": 0.4358,
+      "fold1": 0.4213,
+      "fold2": 0.3843,
+      "fold3": 0.4051,
+      "fold4": 0.4282
+    },
+    "CHARP2": {
+      "fold0": 0.4242,
+      "fold1": 0.4745,
+      "fold2": 0.419,
+      "fold3": 0.4722,
+      "fold4": 0.4491
+    },
+    "MAIN": {
+      "fold0": 0.3805,
+      "fold1": 0.3102,
+      "fold2": 0.3264,
+      "fold3": 0.3912,
+      "fold4": 0.3542
+    },
+    "MAIN_PQ": {
+      "fold0": 0.4939,
+      "fold1": 0.5069,
+      "fold2": 0.5255,
+      "fold3": 0.5185,
+      "fold4": 0.5231
+    },
+    "MAIN_PQR": {
+      "fold0": 0.4982,
+      "fold1": 0.5278,
+      "fold2": 0.5417,
+      "fold3": 0.537,
+      "fold4": 0.5579
+    },
+    "MAIN_PR": {
+      "fold0": 0.5123,
+      "fold1": 0.5417,
+      "fold2": 0.5231,
+      "fold3": 0.5394,
+      "fold4": 0.5556
+    }
+  },
+  "fusion": {
+    "method": "p = ½·p_E011 + ½·(¼·p_DeB(E018) + ¼·p_CHARP2 + ¼·p_Qwen + ¼·p_QwenPool)",
+    "W_P": 0.5
+  },
+  "eval": "每個驗證 prompt 拆成 1–8 篇的模擬測試集，重複 10 次；所有模型共用同一組拆分；融合在每次拆分內做",
+  "classes": [
+    "claude-fable-5",
+    "claude-opus-4-6",
+    "claude-opus-4-8",
+    "claude-opus-5",
+    "claude-sonnet-5",
+    "gemini-3.1-pro-preview",
+    "gemini-3.6-flash",
+    "gemini-3.7-flash",
+    "gemini-3.8-flash",
+    "glm-5.3",
+    "glm-5.3-flash",
+    "gpt-5.5",
+    "gpt-5.6-luna",
+    "gpt-5.6-sol",
+    "gpt-5.6-terra",
+    "gpt-6-astra",
+    "kimi-k3",
+    "qwen3.8-max"
+  ],
+  "oof_file": "outputs/oof_E024.npy",
+  "results": {
+    "E011": {
+      "cv_ba_mean": 0.3461,
+      "cv_ba_std": 0.0193,
+      "family_acc": 0.7063,
+      "sibling_acc": 0.5003,
+      "log_loss": 1.9202,
+      "min_recall": 0.1333,
+      "min_recall_model": "glm-5.3"
+    },
+    "E017": {
+      "cv_ba_mean": 0.3812,
+      "cv_ba_std": 0.0279,
+      "family_acc": 0.7388,
+      "sibling_acc": 0.5223,
+      "log_loss": 1.845,
+      "min_recall": 0.1333,
+      "min_recall_model": "glm-5.3"
+    },
+    "E018": {
+      "cv_ba_mean": 0.4001,
+      "cv_ba_std": 0.0262,
+      "family_acc": 0.7536,
+      "sibling_acc": 0.5341,
+      "log_loss": 1.8186,
+      "min_recall": 0.15,
+      "min_recall_model": "glm-5.3"
+    },
+    "E019": {
+      "cv_ba_mean": 0.4449,
+      "cv_ba_std": 0.025,
+      "family_acc": 0.7679,
+      "sibling_acc": 0.5862,
+      "log_loss": 1.7129,
+      "min_recall": 0.1583,
+      "min_recall_model": "glm-5.3"
+    },
+    "E020": {
+      "cv_ba_mean": 0.4684,
+      "cv_ba_std": 0.0204,
+      "family_acc": 0.7767,
+      "sibling_acc": 0.6094,
+      "log_loss": 1.6738,
+      "min_recall": 0.1667,
+      "min_recall_model": "glm-5.3"
+    },
+    "E023": {
+      "cv_ba_mean": 0.4877,
+      "cv_ba_std": 0.0213,
+      "family_acc": 0.786,
+      "sibling_acc": 0.6293,
+      "log_loss": 1.64,
+      "min_recall": 0.1833,
+      "min_recall_model": "glm-5.3"
+    },
+    "E024": {
+      "cv_ba_mean": 0.514,
+      "cv_ba_std": 0.0243,
+      "family_acc": 0.7962,
+      "sibling_acc": 0.6457,
+      "log_loss": 1.5916,
+      "min_recall": 0.1583,
+      "min_recall_model": "glm-5.3"
+    },
+    "E024r": {
+      "cv_ba_mean": 0.5152,
+      "cv_ba_std": 0.0186,
+      "family_acc": 0.7943,
+      "sibling_acc": 0.6466,
+      "log_loss": 1.5945,
+      "min_recall": 0.1417,
+      "min_recall_model": "glm-5.3"
+    },
+    "E024a": {
+      "cv_ba_mean": 0.5142,
+      "cv_ba_std": 0.0263,
+      "family_acc": 0.7948,
+      "sibling_acc": 0.6509,
+      "log_loss": 1.5968,
+      "min_recall": 0.175,
+      "min_recall_model": "glm-5.3"
+    }
+  },
+  "per_fold_ba": {
+    "E011": {
+      "fold0": 0.3622,
+      "fold1": 0.3255,
+      "fold2": 0.3403,
+      "fold3": 0.3745,
+      "fold4": 0.328
+    },
+    "E017": {
+      "fold0": 0.3914,
+      "fold1": 0.3317,
+      "fold2": 0.3762,
+      "fold3": 0.4162,
+      "fold4": 0.3903
+    },
+    "E018": {
+      "fold0": 0.4124,
+      "fold1": 0.3542,
+      "fold2": 0.3889,
+      "fold3": 0.4271,
+      "fold4": 0.4178
+    },
+    "E019": {
+      "fold0": 0.44,
+      "fold1": 0.4141,
+      "fold2": 0.4255,
+      "fold3": 0.4836,
+      "fold4": 0.4613
+    },
+    "E020": {
+      "fold0": 0.4425,
+      "fold1": 0.4472,
+      "fold2": 0.4741,
+      "fold3": 0.4949,
+      "fold4": 0.4833
+    },
+    "E023": {
+      "fold0": 0.4697,
+      "fold1": 0.463,
+      "fold2": 0.4866,
+      "fold3": 0.5231,
+      "fold4": 0.4961
+    },
+    "E024": {
+      "fold0": 0.4902,
+      "fold1": 0.4887,
+      "fold2": 0.5076,
+      "fold3": 0.5505,
+      "fold4": 0.5331
+    },
+    "E024r": {
+      "fold0": 0.4986,
+      "fold1": 0.4968,
+      "fold2": 0.5069,
+      "fold3": 0.5442,
+      "fold4": 0.5296
+    },
+    "E024a": {
+      "fold0": 0.4882,
+      "fold1": 0.4875,
+      "fold2": 0.5062,
+      "fold3": 0.5535,
+      "fold4": 0.5356
+    }
+  },
+  "weight_curve_look_only": {
+    "0.00": 0.3461,
+    "0.05": 0.3637,
+    "0.10": 0.3812,
+    "0.15": 0.3994,
+    "0.20": 0.4179,
+    "0.25": 0.4359,
+    "0.30": 0.4546,
+    "0.333": 0.4667,
+    "0.35": 0.4734,
+    "0.40": 0.4888,
+    "0.45": 0.5042,
+    "0.50": 0.514,
+    "0.55": 0.524,
+    "0.60": 0.5316,
+    "0.65": 0.5375,
+    "0.70": 0.5401
+  },
+  "vs_base": {
+    "new": "E024",
+    "base": "E023",
+    "gain": 0.0263,
+    "half_std": 0.0121,
+    "passed": true,
+    "wins": 50.0,
+    "ties": 0.0,
+    "folds_up": 5.0
+  },
+  "look_only": {
+    "E024_vs_E020": {
+      "new": "E024",
+      "base": "E020",
+      "gain": 0.0456,
+      "half_std": 0.0121,
+      "passed": true,
+      "wins": 50.0,
+      "ties": 0.0,
+      "folds_up": 5.0
+    },
+    "E024r_vs_E023": {
+      "new": "E024r",
+      "base": "E023",
+      "gain": 0.0275,
+      "half_std": 0.0106,
+      "passed": true,
+      "wins": 50.0,
+      "ties": 0.0,
+      "folds_up": 5.0
+    },
+    "E024a_vs_E024": {
+      "new": "E024a",
+      "base": "E024",
+      "gain": 0.0002,
+      "half_std": 0.0131,
+      "passed": false,
+      "wins": 28.0,
+      "ties": 2.0,
+      "folds_up": 2.0
+    }
+  },
+  "decision": "有改善 → 採用 E024（還要看 LB）",
+  "submission": {
+    "needs": "41 的 E023 管線 ＋ 兩個讀者在測試集上推論（adapter ＋ head.pt，自訂多層平均頭）",
+    "T_QWENP": 0.7826,
+    "T_QWENP_by_fold": {
+      "fold0": 0.7843,
+      "fold1": 0.7704,
+      "fold2": 0.7825,
+      "fold3": 0.7786,
+      "fold4": 0.7967
+    }
+  },
+  "settings_selected_on": "43-0 事先固定（只加 QWENP，四個成員平分 ½）；E024r、E024a 和權重曲線只看",
+  "holdout_ba": "未評分（鎖定）"
+}
