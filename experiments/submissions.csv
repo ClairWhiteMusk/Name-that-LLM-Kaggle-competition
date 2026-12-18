@@ -8,3 +8,4 @@ date,exp,notebook_version,cv_ba,public_lb,note
 2026-12-15,E019,Version 1,0.4449,0.437,E011 ½ ＋ DeBERTa ¼（同 E018）＋ CHARP ¼（字元 LR，官方 ×2 ＋ Open Pool 抽樣 25,200 篇，32-0 事先固定），LB 比 E018 高 0.056
 2026-12-16,E020,Version 1,0.4684,0.436,同 E019 但 CHARP 的外部資料每類 2,800 篇（34-0 事先固定）；LB 比 E019 低 0.001，CV 進步沒有轉移
 2026-12-17,E023,Version 1,0.4877,0.455,E011 ½ ＋ ½ ×（⅓ DeBERTa ＋ ⅓ CHARP2 ＋ ⅓ Qwen3-8B QLoRA，39 的 5 個 LoRA）（40-0 事先固定）；LB 比 E019 高 0.018
+2026-12-18,E024,Version 2,0.5140,0.486,E011 ½ ＋ ½ ×（¼ DeBERTa ＋ ¼ CHARP2 ＋ ¼ Qwen3-8B（39）＋ ¼ 讀者 A＋B（42，只用外部資料訓練））（43-0 事先固定）；LB 比 E023 高 0.031；CHARP 改讀存好的抽樣（Open Pool 已改版到 v23）
