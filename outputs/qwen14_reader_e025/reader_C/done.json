@@ -1,0 +1,70 @@
+{
+ "reader": "C",
+ "model_path": "qwen3-14b-base",
+ "cfg": {
+  "model_path": "qwen3-14b-base",
+  "work": "C:\\AI\\reader14b-20261218T151715Z-1-001\\reader14b",
+  "smoke": false,
+  "n_classes": 18,
+  "max_len": 384,
+  "layer_frac": [
+   0.25,
+   0.4,
+   0.55,
+   0.7,
+   0.85,
+   1.0
+  ],
+  "lora_r": 16,
+  "lora_alpha": 32,
+  "lora_dropout": 0.05,
+  "target_modules": [
+   "q_proj",
+   "k_proj",
+   "v_proj",
+   "o_proj",
+   "gate_proj",
+   "up_proj",
+   "down_proj"
+  ],
+  "epochs": 1,
+  "lr": 0.0001,
+  "head_lr": 0.001,
+  "warmup_ratio": 0.03,
+  "weight_decay": 0.01,
+  "label_smoothing": 0.05,
+  "head_dropout": 0.1,
+  "micro_bs": 2,
+  "grad_accum": 8,
+  "eval_bs": 8,
+  "max_grad_norm": 1.0,
+  "seeds": {
+   "C": 44
+  },
+  "budget_h": 6.0,
+  "infer_reserve_h": 0.4,
+  "speed_check_step": 30
+ },
+ "smoke": false,
+ "n_train": 72000,
+ "steps_done": 3281,
+ "steps_planned": 4500,
+ "train_hours": 4.911,
+ "predict_min": 4.7,
+ "official_ba_all_2699": 0.5565,
+ "mix_weights": [
+  0.167,
+  0.11,
+  0.144,
+  0.184,
+  0.196,
+  0.2
+ ],
+ "gpu": "NVIDIA GeForce RTX 4080 SUPER",
+ "peak_gb": 15.3,
+ "versions": {
+  "torch": "2.6.0+cu124",
+  "transformers": "5.27.1",
+  "peft": "0.22.0"
+ }
+}

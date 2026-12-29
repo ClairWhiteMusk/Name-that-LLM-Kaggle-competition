@@ -1,0 +1,513 @@
+{
+  "exp": "E027",
+  "desc": "0.3 E011 ＋ 0.7 ×（¼ LIN ＋ ¼ 讀者 A＋B ＋ ¼ 讀者 C ＋ ¼ 隊友 Qwen2.5-1.5B）",
+  "base_exp": "E026",
+  "seed": 42,
+  "data": "train.csv（官方 2699 篇，無外部資料）",
+  "folds": "outputs/folds.csv（StratifiedGroupKFold 5 折，groups=prompt_id，random_state=42）",
+  "holdout": "outputs/holdout_prompts.json（30 prompts，只存預測、不評分）",
+  "eval": "每個驗證 prompt 拆成 1–8 篇的模擬測試集，重複 10 次；所有模型共用同一組拆分；融合在每次拆分內做",
+  "classes": [
+    "claude-fable-5",
+    "claude-opus-4-6",
+    "claude-opus-4-8",
+    "claude-opus-5",
+    "claude-sonnet-5",
+    "gemini-3.1-pro-preview",
+    "gemini-3.6-flash",
+    "gemini-3.7-flash",
+    "gemini-3.8-flash",
+    "glm-5.3",
+    "glm-5.3-flash",
+    "gpt-5.5",
+    "gpt-5.6-luna",
+    "gpt-5.6-sol",
+    "gpt-5.6-terra",
+    "gpt-6-astra",
+    "kimi-k3",
+    "qwen3.8-max"
+  ],
+  "linear": {
+    "script": "linear_e026/linear_cv.py",
+    "dir": "outputs/linear_e026",
+    "variant": "MT",
+    "scores": {
+      "MT0": 0.5052334943639292,
+      "MT1": 0.49768518518518523,
+      "MT2": 0.5092592592592592,
+      "MT3": 0.48148148148148157,
+      "MT4": 0.5092592592592592,
+      "M0": 0.4796698872785829,
+      "M1": 0.5046296296296295,
+      "M2": 0.5115740740740741,
+      "M3": 0.4861111111111111,
+      "M4": 0.49305555555555564,
+      "O0": 0.48218599033816417,
+      "O1": 0.4930555555555556,
+      "O2": 0.5023148148148149,
+      "O3": 0.4930555555555556,
+      "O4": 0.5000000000000001
+    },
+    "reference": "隊友 V7（mate_reference/notebooked9e5bec32.ipynb）的線性模型和資料篩選"
+  },
+  "temperature": {
+    "MATE": {
+      "T_all": 1.144
+    },
+    "LIN": {
+      "T_all": 1.9571
+    },
+    "QWENP": {
+      "T_all": 0.7826
+    },
+    "QWENC": {
+      "T_all": 0.8554
+    }
+  },
+  "mate": {
+    "oof": "mate_reference/v7_qwen_oof/",
+    "folds": 3,
+    "source": "隊友 V7 的 Qwen2.5-1.5B"
+  },
+  "mix": {
+    "LIN": 0.25,
+    "QWENP": 0.25,
+    "QWENC": 0.25,
+    "MATE": 0.25
+  },
+  "W_other": 0.7,
+  "per_fold_raw": {
+    "MATE": {
+      "fold0": 0.6004,
+      "fold1": 0.5718,
+      "fold2": 0.5903,
+      "fold3": 0.581,
+      "fold4": 0.5856
+    },
+    "LRCM": {
+      "fold0": 0.605,
+      "fold1": 0.5856,
+      "fold2": 0.5833,
+      "fold3": 0.5764,
+      "fold4": 0.6111
+    },
+    "LIN": {
+      "fold0": 0.5052,
+      "fold1": 0.4977,
+      "fold2": 0.5093,
+      "fold3": 0.4815,
+      "fold4": 0.5093
+    },
+    "LRC": {
+      "fold0": 0.5492,
+      "fold1": 0.5764,
+      "fold2": 0.5694,
+      "fold3": 0.5579,
+      "fold4": 0.5787
+    },
+    "QWENC": {
+      "fold0": 0.5541,
+      "fold1": 0.5579,
+      "fold2": 0.5532,
+      "fold3": 0.5556,
+      "fold4": 0.5532
+    },
+    "QWENP": {
+      "fold0": 0.4865,
+      "fold1": 0.4699,
+      "fold2": 0.4884,
+      "fold3": 0.4745,
+      "fold4": 0.5093
+    },
+    "QWENP_A": {
+      "fold0": 0.4726,
+      "fold1": 0.4815,
+      "fold2": 0.4514,
+      "fold3": 0.4699,
+      "fold4": 0.4931
+    },
+    "QWEN": {
+      "fold0": 0.4358,
+      "fold1": 0.4213,
+      "fold2": 0.3843,
+      "fold3": 0.4051,
+      "fold4": 0.4282
+    },
+    "CHARP2": {
+      "fold0": 0.4242,
+      "fold1": 0.4745,
+      "fold2": 0.419,
+      "fold3": 0.4722,
+      "fold4": 0.4491
+    },
+    "MAIN": {
+      "fold0": 0.3805,
+      "fold1": 0.3102,
+      "fold2": 0.3264,
+      "fold3": 0.3912,
+      "fold4": 0.3542
+    },
+    "MAIN_PQR": {
+      "fold0": 0.4982,
+      "fold1": 0.5278,
+      "fold2": 0.5417,
+      "fold3": 0.537,
+      "fold4": 0.5579
+    },
+    "MAIN_PQRC": {
+      "fold0": 0.5404,
+      "fold1": 0.5718,
+      "fold2": 0.5625,
+      "fold3": 0.5856,
+      "fold4": 0.5949
+    },
+    "MAIN_PQC": {
+      "fold0": 0.5705,
+      "fold1": 0.581,
+      "fold2": 0.5926,
+      "fold3": 0.6065,
+      "fold4": 0.5972
+    },
+    "PRC": {
+      "fold0": 0.5609,
+      "fold1": 0.5648,
+      "fold2": 0.5463,
+      "fold3": 0.5718,
+      "fold4": 0.5856
+    }
+  },
+  "results": {
+    "E011": {
+      "cv_ba_mean": 0.3461,
+      "cv_ba_std": 0.0193,
+      "family_acc": 0.7063,
+      "sibling_acc": 0.5003,
+      "log_loss": 1.9202,
+      "min_recall": 0.1333,
+      "min_recall_model": "glm-5.3"
+    },
+    "E017": {
+      "cv_ba_mean": 0.3812,
+      "cv_ba_std": 0.0279,
+      "family_acc": 0.7388,
+      "sibling_acc": 0.5223,
+      "log_loss": 1.845,
+      "min_recall": 0.1333,
+      "min_recall_model": "glm-5.3"
+    },
+    "E018": {
+      "cv_ba_mean": 0.4001,
+      "cv_ba_std": 0.0262,
+      "family_acc": 0.7536,
+      "sibling_acc": 0.5341,
+      "log_loss": 1.8186,
+      "min_recall": 0.15,
+      "min_recall_model": "glm-5.3"
+    },
+    "E019": {
+      "cv_ba_mean": 0.4449,
+      "cv_ba_std": 0.025,
+      "family_acc": 0.7679,
+      "sibling_acc": 0.5862,
+      "log_loss": 1.7129,
+      "min_recall": 0.1583,
+      "min_recall_model": "glm-5.3"
+    },
+    "E020": {
+      "cv_ba_mean": 0.4684,
+      "cv_ba_std": 0.0204,
+      "family_acc": 0.7767,
+      "sibling_acc": 0.6094,
+      "log_loss": 1.6738,
+      "min_recall": 0.1667,
+      "min_recall_model": "glm-5.3"
+    },
+    "E023": {
+      "cv_ba_mean": 0.4877,
+      "cv_ba_std": 0.0213,
+      "family_acc": 0.786,
+      "sibling_acc": 0.6293,
+      "log_loss": 1.64,
+      "min_recall": 0.1833,
+      "min_recall_model": "glm-5.3"
+    },
+    "E024": {
+      "cv_ba_mean": 0.514,
+      "cv_ba_std": 0.0243,
+      "family_acc": 0.7962,
+      "sibling_acc": 0.6457,
+      "log_loss": 1.5916,
+      "min_recall": 0.1583,
+      "min_recall_model": "glm-5.3"
+    },
+    "E025": {
+      "cv_ba_mean": 0.547,
+      "cv_ba_std": 0.0247,
+      "family_acc": 0.8147,
+      "sibling_acc": 0.6771,
+      "log_loss": 1.5294,
+      "min_recall": 0.15,
+      "min_recall_model": "glm-5.3"
+    },
+    "E025x": {
+      "cv_ba_mean": 0.5454,
+      "cv_ba_std": 0.0253,
+      "family_acc": 0.8143,
+      "sibling_acc": 0.6746,
+      "log_loss": 1.5437,
+      "min_recall": 0.175,
+      "min_recall_model": "glm-5.3"
+    },
+    "E025s": {
+      "cv_ba_mean": 0.5535,
+      "cv_ba_std": 0.0178,
+      "family_acc": 0.8041,
+      "sibling_acc": 0.6895,
+      "log_loss": 1.4624,
+      "min_recall": 0.1333,
+      "min_recall_model": "glm-5.3"
+    },
+    "E026": {
+      "cv_ba_mean": 0.581,
+      "cv_ba_std": 0.0071,
+      "family_acc": 0.818,
+      "sibling_acc": 0.7123,
+      "log_loss": 1.3308,
+      "min_recall": 0.1833,
+      "min_recall_model": "glm-5.3"
+    },
+    "E027": {
+      "cv_ba_mean": 0.5991,
+      "cv_ba_std": 0.0107,
+      "family_acc": 0.8342,
+      "sibling_acc": 0.7179,
+      "log_loss": 1.2687,
+      "min_recall": 0.15,
+      "min_recall_model": "glm-5.3"
+    },
+    "E027a": {
+      "cv_ba_mean": 0.6051,
+      "cv_ba_std": 0.0109,
+      "family_acc": 0.8425,
+      "sibling_acc": 0.7191,
+      "log_loss": 1.2378,
+      "min_recall": 0.1667,
+      "min_recall_model": "glm-5.3"
+    },
+    "E027c": {
+      "cv_ba_mean": 0.5915,
+      "cv_ba_std": 0.0077,
+      "family_acc": 0.8286,
+      "sibling_acc": 0.7166,
+      "log_loss": 1.2916,
+      "min_recall": 0.175,
+      "min_recall_model": "glm-5.3"
+    },
+    "E027l": {
+      "cv_ba_mean": 0.5887,
+      "cv_ba_std": 0.0053,
+      "family_acc": 0.8282,
+      "sibling_acc": 0.7097,
+      "log_loss": 1.2469,
+      "min_recall": 0.1167,
+      "min_recall_model": "glm-5.3"
+    },
+    "E025c": {
+      "cv_ba_mean": 0.5187,
+      "cv_ba_std": 0.0171,
+      "family_acc": 0.7832,
+      "sibling_acc": 0.6682,
+      "log_loss": 1.5377,
+      "min_recall": 0.1667,
+      "min_recall_model": "glm-5.3"
+    }
+  },
+  "per_fold_ba": {
+    "E011": {
+      "fold0": 0.3622,
+      "fold1": 0.3255,
+      "fold2": 0.3403,
+      "fold3": 0.3745,
+      "fold4": 0.328
+    },
+    "E017": {
+      "fold0": 0.3914,
+      "fold1": 0.3317,
+      "fold2": 0.3762,
+      "fold3": 0.4162,
+      "fold4": 0.3903
+    },
+    "E018": {
+      "fold0": 0.4124,
+      "fold1": 0.3542,
+      "fold2": 0.3889,
+      "fold3": 0.4271,
+      "fold4": 0.4178
+    },
+    "E019": {
+      "fold0": 0.44,
+      "fold1": 0.4141,
+      "fold2": 0.4255,
+      "fold3": 0.4836,
+      "fold4": 0.4613
+    },
+    "E020": {
+      "fold0": 0.4425,
+      "fold1": 0.4472,
+      "fold2": 0.4741,
+      "fold3": 0.4949,
+      "fold4": 0.4833
+    },
+    "E023": {
+      "fold0": 0.4697,
+      "fold1": 0.463,
+      "fold2": 0.4866,
+      "fold3": 0.5231,
+      "fold4": 0.4961
+    },
+    "E024": {
+      "fold0": 0.4902,
+      "fold1": 0.4887,
+      "fold2": 0.5076,
+      "fold3": 0.5505,
+      "fold4": 0.5331
+    },
+    "E025": {
+      "fold0": 0.5219,
+      "fold1": 0.528,
+      "fold2": 0.534,
+      "fold3": 0.5868,
+      "fold4": 0.5644
+    },
+    "E025x": {
+      "fold0": 0.5214,
+      "fold1": 0.5194,
+      "fold2": 0.538,
+      "fold3": 0.5852,
+      "fold4": 0.5632
+    },
+    "E025s": {
+      "fold0": 0.5267,
+      "fold1": 0.5549,
+      "fold2": 0.5449,
+      "fold3": 0.581,
+      "fold4": 0.56
+    },
+    "E026": {
+      "fold0": 0.572,
+      "fold1": 0.5822,
+      "fold2": 0.5824,
+      "fold3": 0.5757,
+      "fold4": 0.5928
+    },
+    "E027": {
+      "fold0": 0.5917,
+      "fold1": 0.59,
+      "fold2": 0.6037,
+      "fold3": 0.5919,
+      "fold4": 0.6181
+    },
+    "E027a": {
+      "fold0": 0.6013,
+      "fold1": 0.5965,
+      "fold2": 0.6255,
+      "fold3": 0.5958,
+      "fold4": 0.6065
+    },
+    "E027c": {
+      "fold0": 0.5844,
+      "fold1": 0.5875,
+      "fold2": 0.5875,
+      "fold3": 0.5921,
+      "fold4": 0.606
+    },
+    "E027l": {
+      "fold0": 0.5951,
+      "fold1": 0.5815,
+      "fold2": 0.59,
+      "fold3": 0.5836,
+      "fold4": 0.5933
+    },
+    "E025c": {
+      "fold0": 0.4972,
+      "fold1": 0.5095,
+      "fold2": 0.5095,
+      "fold3": 0.5426,
+      "fold4": 0.5347
+    }
+  },
+  "weight_curve_look_only": {
+    "0.00": 0.3461,
+    "0.05": 0.3786,
+    "0.10": 0.4139,
+    "0.15": 0.446,
+    "0.20": 0.4792,
+    "0.25": 0.5076,
+    "0.30": 0.5335,
+    "0.333": 0.5492,
+    "0.35": 0.5557,
+    "0.40": 0.5721,
+    "0.45": 0.583,
+    "0.50": 0.5899,
+    "0.55": 0.5945,
+    "0.60": 0.5961,
+    "0.65": 0.5972,
+    "0.70": 0.5991
+  },
+  "vs_base": {
+    "new": "E027",
+    "base": "E026",
+    "gain": 0.0181,
+    "half_std": 0.0053,
+    "passed": true,
+    "wins": 50.0,
+    "ties": 0.0,
+    "folds_up": 5.0
+  },
+  "look_only": {
+    "E027a_vs_E026": {
+      "new": "E027a",
+      "base": "E026",
+      "gain": 0.0241,
+      "half_std": 0.0054,
+      "passed": true,
+      "wins": 50.0,
+      "ties": 0.0,
+      "folds_up": 5.0
+    },
+    "E027c_vs_E026": {
+      "new": "E027c",
+      "base": "E026",
+      "gain": 0.0105,
+      "half_std": 0.0038,
+      "passed": true,
+      "wins": 47.0,
+      "ties": 0.0,
+      "folds_up": 5.0
+    },
+    "E027l_vs_E026": {
+      "new": "E027l",
+      "base": "E026",
+      "gain": 0.0077,
+      "half_std": 0.0036,
+      "passed": true,
+      "wins": 42.0,
+      "ties": 1.0,
+      "folds_up": 4.0
+    },
+    "E027_vs_E027a": {
+      "new": "E027",
+      "base": "E027a",
+      "gain": -0.006,
+      "half_std": 0.0054,
+      "passed": false,
+      "wins": 10.0,
+      "ties": 2.0,
+      "folds_up": 1.0
+    }
+  },
+  "decision": "有改善 → 採用 E027（還要看 LB）",
+  "note": "0.7 沿用 E026；MATE 的 OOF 來自隊友的 3 折",
+  "oof_file": "outputs/oof_E027.npy",
+  "holdout_ba": "未評分（鎖定）"
+}

@@ -5,3 +5,6 @@ name-that-llm/
 models/
 outputs/submission.parquet
 external/
+outputs/qwen14_reader_e025/reader_C/adapter/
+reader14b/data/
+outputs/modernbert_e028/*.zip

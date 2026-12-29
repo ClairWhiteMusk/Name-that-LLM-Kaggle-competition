@@ -1,0 +1,35 @@
+{
+ "exp": "E028B",
+ "seeds": [
+  42,
+  43
+ ],
+ "classes": [
+  "claude-fable-5",
+  "claude-opus-4-6",
+  "claude-opus-4-8",
+  "claude-opus-5",
+  "claude-sonnet-5",
+  "gemini-3.1-pro-preview",
+  "gemini-3.6-flash",
+  "gemini-3.7-flash",
+  "gemini-3.8-flash",
+  "glm-5.3",
+  "glm-5.3-flash",
+  "gpt-5.5",
+  "gpt-5.6-luna",
+  "gpt-5.6-sol",
+  "gpt-5.6-terra",
+  "gpt-6-astra",
+  "kimi-k3",
+  "qwen3.8-max"
+ ],
+ "ids_sha1": "c7a42bd5997f7520573d4bcb7af0befe8e267047",
+ "cv_ba": {
+  "s42": 0.5479,
+  "s43": 0.5571,
+  "平均": 0.567
+ },
+ "smoke": false,
+ "sample_sha1": "71c29d77a40c250cd206ecf85c5405bbfed702c0"
+}
